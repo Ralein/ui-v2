@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser-animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -37,7 +37,6 @@ import { HeaderComponent } from './components/header/header.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { StatsCardComponent } from './components/stats-card/stats-card.component';
 import { ApiSuccessChartComponent } from './components/charts/api-success-chart.component';
-import { BaseChartComponent } from './components/charts/base-chart.component';
 import { ChartCardComponent } from './components/charts/chart-card.component';
 import { ConsentAnalysisChartComponent } from './components/charts/consent-analysis-chart.component';
 import { LobDistributionChartComponent } from './components/charts/lob-distribution-chart.component';
@@ -73,7 +72,6 @@ import { UserProfileComponent } from './pages/user-profile/user-profile.componen
     SidebarComponent,
     StatsCardComponent,
     ApiSuccessChartComponent,
-    BaseChartComponent,
     ChartCardComponent,
     ConsentAnalysisChartComponent,
     LobDistributionChartComponent,

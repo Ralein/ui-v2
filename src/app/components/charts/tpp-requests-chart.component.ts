@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { BaseChartComponent } from './base-chart.component';
 
 @Component({
@@ -22,44 +21,46 @@ export class TppRequestsChartComponent extends BaseChartComponent {
         const H = this.height;
         ctx.clearRect(0, 0, W, H);
 
-        const legendH = 26;
-        const pL = 8, pR = 12, pT = legendH + 16, pB = 26; // Increased pB
+        const legendH = 32;
+        const pL = 12, pR = 16, pT = legendH + 20, pB = 30;
         const chartW = W - pL - pR;
         const chartH = H - pT - pB;
         const maxVal = 420;
         const rowH = chartH / this.data.length;
-        const lollySpacing = rowH * 0.22; // Reduced multiplier to spread out rows more in the available height
-        const stemOriginX = pL + 125; // Increased padding for longer names
+        const lollySpacing = rowH * 0.2;
+        const stemOriginX = pL + 140;
 
         // Legend
+        const spacing = (W - pL - pR) / this.metrics.length;
         this.metrics.forEach((m, i) => {
-            const lx = pL + 8 + i * ((W - pL - pR - 16) / this.metrics.length);
-            ctx.beginPath(); ctx.arc(lx + 5, legendH * 0.52, 6, 0, Math.PI * 2);
+            const lx = pL + i * spacing + 10;
+            ctx.beginPath();
+            ctx.roundRect(lx, legendH / 2 - 4, 10, 8, 2);
             ctx.fillStyle = m.color;
             ctx.fill();
-            ctx.fillStyle = '#A3AED0'; // Gray text
-            ctx.font = '500 12px "DM Sans",sans-serif';
-            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(m.label, lx + 16, legendH * 0.52);
+            
+            ctx.fillStyle = '#A3AED0';
+            ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(m.label, lx + 16, legendH / 2);
         });
 
-        // Separator
-        ctx.beginPath();
-        ctx.moveTo(pL, legendH + 6); ctx.lineTo(W - pR, legendH + 6);
-        ctx.strokeStyle = 'rgba(163, 174, 208, 0.2)';
-        ctx.lineWidth = 1; ctx.stroke();
-
-        // Grid
+        // Grid Lines
         [0, 100, 200, 300, 400].forEach(v => {
             const x = stemOriginX + (v / maxVal) * (chartW - (stemOriginX - pL));
-            ctx.beginPath(); ctx.moveTo(x, pT); ctx.lineTo(x, pT + chartH);
-            ctx.strokeStyle = v === 0 ? 'rgba(163, 174, 208, 0.4)' : 'rgba(163, 174, 208, 0.1)';
-            ctx.lineWidth = 1; ctx.setLineDash(v === 0 ? [] : [3, 7]); ctx.stroke(); ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(x, pT - 10);
+            ctx.lineTo(x, pT + chartH);
+            ctx.strokeStyle = v === 0 ? 'rgba(163, 174, 208, 0.3)' : 'rgba(163, 174, 208, 0.06)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
             if (v > 0) {
                 ctx.fillStyle = '#A3AED0';
-                ctx.font = '500 11px "DM Sans",sans-serif';
-                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-                ctx.fillText(String(v), x, pT + chartH + 8);
+                ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(v), x, pT + chartH + 15);
             }
         });
 
@@ -67,80 +68,78 @@ export class TppRequestsChartComponent extends BaseChartComponent {
             const rowCY = pT + ri * rowH + rowH / 2;
             const stemW = chartW - (stemOriginX - pL);
 
-            // Row Label Badge
-            const badgeColor = row.active ? '#05CD99' : '#A3AED0';
-            ctx.beginPath(); ctx.arc(pL + 8, rowCY - 8, 3.5, 0, Math.PI * 2);
-            ctx.fillStyle = badgeColor;
+            // Row Label
+            // Status Indicator
+            ctx.beginPath();
+            ctx.arc(pL + 6, rowCY - 6, 3, 0, Math.PI * 2);
+            ctx.fillStyle = row.active ? '#05CD99' : '#CBD5E0';
             ctx.fill();
 
+            ctx.fillStyle = '#1B2559';
+            ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            
             const words = row.label.split(' ');
-            const line1 = words.slice(0, 2).join(' ');
-            const line2 = words.slice(2).join(' ');
-
-            // Primary text: Dark Navy
-            ctx.fillStyle = '#2B3674';
-            ctx.font = `${row.active ? '700' : '600'} 12px "DM Sans",sans-serif`; // Increased from 9.5px
-            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(line1, pL + 18, rowCY - (line2 ? 8 : 0));
-
-            if (line2) {
+            const labelMain = words.slice(0, 2).join(' ');
+            const labelSub = words.slice(2).join(' ');
+            
+            ctx.fillText(labelMain, pL + 15, rowCY - (labelSub ? 6 : 0));
+            if (labelSub) {
                 ctx.fillStyle = '#A3AED0';
-                ctx.font = '500 11px "DM Sans",sans-serif'; // Increased from 8.5px
-                ctx.fillText(line2, pL + 18, rowCY + 10);
+                ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(labelSub, pL + 15, rowCY + 8);
             }
-
-            // Total count
-            ctx.fillStyle = '#A3AED0';
-            ctx.font = '500 11px "DM Sans",sans-serif'; // Increased from 9px
-            ctx.fillText(`total: ${row.total}`, pL + 18, rowCY + (line2 ? 24 : 14));
 
             this.metrics.forEach((m, mi) => {
                 const val = (row as any)[m.key] as number;
                 const headX = stemOriginX + (val / maxVal) * stemW * p;
-                const dotY = rowCY + (mi - 1) * lollySpacing;
+                const dotY = rowCY + (mi - 1.2) * lollySpacing;
 
-                // Stem line
+                // Base Line
                 ctx.beginPath();
                 ctx.moveTo(stemOriginX, dotY);
                 ctx.lineTo(stemOriginX + stemW, dotY);
-                ctx.strokeStyle = 'rgba(163, 174, 208, 0.1)';
-                ctx.lineWidth = 1; ctx.stroke();
+                ctx.strokeStyle = 'rgba(163, 174, 208, 0.05)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
 
-                // Value bar
+                // Value Line
                 ctx.beginPath();
                 ctx.moveTo(stemOriginX, dotY);
                 ctx.lineTo(headX, dotY);
                 ctx.strokeStyle = m.color;
-                ctx.lineWidth = 2.5; // Slightly thicker
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
                 ctx.stroke();
 
-                // Dot head
+                // Dot head with white center
                 ctx.beginPath();
-                ctx.arc(headX, dotY, 4.5, 0, Math.PI * 2);
+                ctx.arc(headX, dotY, 4, 0, Math.PI * 2);
                 ctx.fillStyle = m.color;
                 ctx.fill();
-
-                // Inner white dot for "hole" effect
+                
                 ctx.beginPath();
-                ctx.arc(headX, dotY, 2.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
+                ctx.arc(headX, dotY, 2, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff';
                 ctx.fill();
 
-                if (p === 1 && val > 10) {
+                if (p === 1 && val > 20) {
                     ctx.fillStyle = '#2B3674';
-                    ctx.font = '700 11px "DM Sans",sans-serif'; // Increased from 9px
-                    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-                    ctx.fillText(String(val), headX + 9, dotY);
+                    ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(String(val), headX + 8, dotY);
                 }
             });
 
-            // Row separator
+            // Row Separator
             if (ri < this.data.length - 1) {
                 ctx.beginPath();
                 ctx.moveTo(pL, pT + (ri + 1) * rowH);
                 ctx.lineTo(W - pR, pT + (ri + 1) * rowH);
-                ctx.strokeStyle = 'rgba(163, 174, 208, 0.1)';
-                ctx.lineWidth = 1; ctx.stroke();
+                ctx.strokeStyle = 'rgba(163, 174, 208, 0.05)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
             }
         });
     }
