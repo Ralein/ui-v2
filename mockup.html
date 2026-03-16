@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>n-sure · OFI Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.44.0/dist/apexcharts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/*───────────────────────────────────────────
+  RESET + TOKENS
+───────────────────────────────────────────*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef0fb;
+  --white:#fff;
+  --border:#e4e8f4;
+  --border2:#d0d5ee;
+  --indigo:#5b5bd6;
+  --indigo-dk:#4848b8;
+  --indigo-lt:rgba(91,91,214,.08);
+  --navy:#12174a;
+  --navy2:#1a1f5e;
+  --green:#22c55e;
+  --green-lt:#dcfce7;
+  --red:#ef4444;
+  --red-lt:#fee2e2;
+  --amber:#f59e0b;
+  --amber-lt:#fef3c7;
+  --cyan:#06b6d4;
+  --cyan-lt:#cffafe;
+  --purple:#8b5cf6;
+  --purple-lt:#ede9fe;
+  --teal:#0d9488;
+  --text:#1e2040;
+  --text2:#64748b;
+  --text3:#94a3b8;
+  --shadow:0 1px 3px rgba(30,32,64,.05),0 4px 12px rgba(30,32,64,.06);
+  --shadow-md:0 4px 20px rgba(91,91,214,.12);
+  --r:12px;--r-sm:8px;--r-xs:6px;
+  --sidebar-w:258px;
+  --topbar-h:62px;
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);}
+body{font-family:var(--font);color:var(--text);display:flex;font-size:14px;}
+button,input,select{font-family:var(--font);}
+svg{display:block;}
+
+/*───────────────────────────────────────────
+  SIDEBAR
+───────────────────────────────────────────*/
+.sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  height:100vh;background:var(--white);
+  display:flex;flex-direction:column;
+  border-right:1px solid var(--border);
+  position:relative;z-index:20;
+  transition:width .26s ease,min-width .26s ease;
+  overflow:hidden;
+}
+.sidebar.collapsed{width:62px;min-width:62px;}
+.sidebar.collapsed .bw,.sidebar.collapsed .nlbl,
+.sidebar.collapsed .nbadge,.sidebar.collapsed .nsec{opacity:0;pointer-events:none;}
+
+/* Brand */
+.brand{
+  height:var(--topbar-h);display:flex;align-items:center;
+  padding:0 14px;gap:10px;flex-shrink:0;border-bottom:1px solid var(--border);
+}
+.brand-icon-wrap{width:34px;height:34px;flex-shrink:0;}
+.bw{white-space:nowrap;transition:opacity .2s;overflow:hidden;}
+.bname{font-size:1.1rem;font-weight:800;letter-spacing:-.4px;color:var(--text);}
+.bsub{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:1px;}
+
+/* Collapse btn */
+.ctoggle{
+  position:absolute;top:19px;right:-11px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--white);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:30;color:var(--text3);
+  box-shadow:0 1px 4px rgba(0,0,0,.1);
+  transition:color .15s,box-shadow .15s;
+}
+.ctoggle:hover{color:var(--indigo);}
+.ctoggle svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;transition:transform .26s;}
+.sidebar.collapsed .ctoggle svg{transform:rotate(180deg);}
+
+/* Nav */
+.nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 8px;}
+.nav::-webkit-scrollbar{width:3px;}
+.nav::-webkit-scrollbar-thumb{background:var(--border);}
+.nsec{font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);padding:12px 10px 4px;white-space:nowrap;transition:opacity .2s;}
+.ni{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--r-sm);
+  cursor:pointer;color:var(--text2);
+  font-size:.85rem;font-weight:500;
+  transition:background .15s,color .15s;
+  white-space:nowrap;position:relative;user-select:none;
+}
+.ni:hover{background:var(--bg);color:var(--text);}
+.ni.active{background:var(--indigo-lt);color:var(--indigo);font-weight:600;}
+.ni.active::before{
+  content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;
+  background:var(--indigo);border-radius:0 3px 3px 0;
+}
+.ni-ic{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ni-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nlbl{transition:opacity .2s;flex:1;}
+.nbadge{
+  font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:99px;
+  background:var(--indigo);color:#fff;flex-shrink:0;transition:opacity .2s;
+}
+.nbadge.r{background:var(--red);}
+.nbadge.a{background:var(--amber);}
+
+/*───────────────────────────────────────────
+  MAIN
+───────────────────────────────────────────*/
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+
+/* Topbar */
+.topbar{
+  height:var(--topbar-h);background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:0 24px;gap:10px;flex-shrink:0;
+}
+.tb-icon{
+  width:32px;height:32px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text3);transition:background .15s,color .15s;
+}
+.tb-icon:hover{background:var(--bg);color:var(--text2);}
+.tb-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;}
+
+.user-chip{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:4px 10px 4px 4px;border-radius:99px;
+  border:1px solid var(--border);transition:border-color .15s;
+}
+.user-chip:hover{border-color:var(--border2);}
+.uav{
+  width:34px;height:34px;border-radius:50%;background:var(--indigo);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:.8rem;flex-shrink:0;
+  position:relative;
+}
+.uav-dot{position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--white);}
+.uinfo{display:flex;flex-direction:column;}
+.uname{font-size:.84rem;font-weight:700;letter-spacing:-.2px;}
+.urole{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.uchev svg{width:12px;height:12px;fill:none;stroke:var(--text3);stroke-width:2.5;}
+
+/*───────────────────────────────────────────
+  PAGE SYSTEM
+───────────────────────────────────────────*/
+.page{flex:1;overflow-y:auto;overflow-x:hidden;display:none;}
+.page.active{display:flex;flex-direction:column;}
+.page::-webkit-scrollbar{width:5px;}
+.page::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+
+.page-inner{padding:28px 28px 36px;}
+
+/*───────────────────────────────────────────
+  DARK BANNER (used in detail pages / API versioning)
+───────────────────────────────────────────*/
+.dark-banner{
+  background:linear-gradient(135deg,#0d1230 0%,#161c4f 45%,#0f1635 100%);
+  padding:18px 28px 20px;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.dark-banner::after{
+  content:'';position:absolute;
+  top:-60px;right:-60px;width:220px;height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(99,102,241,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.db-breadcrumb{
+  display:flex;align-items:center;gap:6px;
+  font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:10px;
+}
+.db-breadcrumb span{color:rgba(255,255,255,.7);}
+.db-breadcrumb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.db-back{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:rgba(255,255,255,.8);margin-right:8px;
+  transition:background .15s;
+}
+.db-back:hover{background:rgba(255,255,255,.18);}
+.db-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;}
+.db-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.db-left{display:flex;align-items:center;gap:14px;}
+.db-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(99,102,241,.3);border:1px solid rgba(99,102,241,.4);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.db-icon svg{width:22px;height:22px;fill:none;stroke:#a5b4fc;stroke-width:2;}
+.db-title{font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.4px;}
+.db-meta{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:4px;display:flex;align-items:center;gap:8px;}
+.db-meta svg{width:12px;height:12px;}
+
+/* ID chip inside dark banner */
+.db-id-chip{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-sm);padding:8px 14px;flex-shrink:0;min-width:200px;
+}
+.db-id-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.db-id-val{font-size:.9rem;font-weight:700;color:#fff;margin-top:3px;display:flex;align-items:center;gap:8px;}
+.db-id-copy{cursor:pointer;color:rgba(255,255,255,.4);transition:color .15s;}
+.db-id-copy:hover{color:#fff;}
+.db-id-copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/* Export log btn */
+.db-export-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;
+  transition:background .15s;
+}
+.db-export-btn:hover{background:rgba(255,255,255,.18);}
+.db-export-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/*───────────────────────────────────────────
+  STATUS BADGES
+───────────────────────────────────────────*/
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:99px;font-size:.7rem;font-weight:700;white-space:nowrap;
+}
+.bd-green{background:var(--green-lt);color:#15803d;}
+.bd-red{background:var(--red-lt);color:#dc2626;}
+.bd-amber{background:var(--amber-lt);color:#b45309;}
+.bd-indigo{background:rgba(91,91,214,.12);color:var(--indigo);}
+.bd-cyan{background:var(--cyan-lt);color:#0e7490;}
+.bd-gray{background:#f1f5f9;color:var(--text2);}
+.bd-purple{background:var(--purple-lt);color:#7c3aed;}
+.bd-teal{background:#ccfbf1;color:#0f766e;}
+
+/* ACTIVE / INACTIVE inline badges */
+.act-badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:5px;font-size:.7rem;font-weight:700;}
+.act-active{background:#d1fae5;color:#059669;}
+.act-inactive{background:#fee2e2;color:#dc2626;}
+
+/* Awaiting Auth, Revoked, Expired, Authorized badge styles */
+.st-auth{background:#d1fae5;color:#059669;border:1px solid #6ee7b7;}
+.st-await{background:#fef3c7;color:#d97706;border:1px solid #fcd34d;}
+.st-revoked{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;}
+.st-expired{background:#f1f5f9;color:var(--text2);border:1px solid var(--border);}
+.st-suspended{background:#f5f3ff;color:#7c3aed;border:1px solid #c4b5fd;}
+
+/* Config status */
+.cfg-inprogress{background:#fef3c7;color:#d97706;padding:3px 10px;border-radius:5px;font-size:.72rem;font-weight:700;}
+.cfg-configured{background:#d1fae5;color:#059669;padding:3px 10px;border-radius:5px;font-size:.72rem;font-weight:700;}
+.cfg-yettoconf{background:#f1f5f9;color:var(--text2);padding:3px 10px;border-radius:5px;font-size:.72rem;font-weight:700;}
+
+/* Status dot */
+.sdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.sdot.live{background:var(--green);}
+.sdot.migration{background:var(--amber);}
+
+/* 200 status pill */
+.s200{background:#0d9488;color:#fff;padding:2px 9px;border-radius:5px;font-size:.7rem;font-weight:800;}
+.s201{background:#2563eb;color:#fff;padding:2px 9px;border-radius:5px;font-size:.7rem;font-weight:800;}
+.s401{background:#f59e0b;color:#fff;padding:2px 9px;border-radius:5px;font-size:.7rem;font-weight:800;}
+.s500{background:#ef4444;color:#fff;padding:2px 9px;border-radius:5px;font-size:.7rem;font-weight:800;}
+
+/* Edit mode / version / config badges */
+.eb-editmode{background:rgba(255,165,0,.2);border:1px solid rgba(255,165,0,.4);color:#fbbf24;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.08em;}
+.eb-config{background:rgba(99,102,241,.25);border:1px solid rgba(99,102,241,.4);color:#a5b4fc;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.08em;}
+.eb-avail{background:#22c55e;color:#fff;font-size:.7rem;font-weight:700;padding:3px 12px;border-radius:99px;}
+.eb-v8{display:flex;align-items:center;gap:5px;color:#4ade80;font-size:.75rem;font-weight:700;}
+.eb-v8 svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/*───────────────────────────────────────────
+  BUTTONS
+───────────────────────────────────────────*/
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:var(--r-sm);
+  font-family:var(--font);font-size:.82rem;font-weight:700;
+  cursor:pointer;border:none;transition:all .15s;
+}
+.btn svg{width:14px;height:14px;}
+.btn-navy{background:var(--navy2);color:#fff;}
+.btn-navy:hover{background:#111548;box-shadow:var(--shadow-md);}
+.btn-indigo{background:var(--indigo);color:#fff;}
+.btn-indigo:hover{background:var(--indigo-dk);}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--text2);}
+.btn-outline:hover{border-color:var(--indigo);color:var(--indigo);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text2);}
+.btn-ghost:hover{background:var(--bg);}
+.btn-sm{padding:6px 14px;font-size:.76rem;}
+
+/* Create endpoint — white ghost on dark */
+.btn-dark-ghost{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  color:#fff;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:var(--r-sm);
+  font-size:.8rem;font-weight:700;cursor:pointer;transition:background .15s;
+}
+.btn-dark-ghost:hover{background:rgba(255,255,255,.16);}
+.btn-dark-ghost svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;}
+
+/*───────────────────────────────────────────
+  SEARCH / INPUTS / SELECTS
+───────────────────────────────────────────*/
+.search-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:99px;padding:7px 16px;
+}
+.search-wrap svg{width:14px;height:14px;fill:none;stroke:var(--text3);stroke-width:2;flex-shrink:0;}
+.search-input{border:none;background:transparent;font-family:var(--font);font-size:.82rem;color:var(--text);outline:none;width:220px;}
+.search-input::placeholder{color:var(--text3);}
+
+.sel{
+  appearance:none;
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:7px 30px 7px 12px;font-family:var(--font);font-size:.8rem;
+  font-weight:600;color:var(--text);cursor:pointer;outline:none;
+  transition:border-color .15s;
+}
+.sel:focus{border-color:var(--indigo);}
+
+.form-field{display:flex;flex-direction:column;gap:5px;}
+.field-label{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text2);}
+.field-label span{color:var(--red);}
+.field-input{
+  width:100%;padding:10px 14px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:var(--font);font-size:.88rem;color:var(--text);
+  outline:none;transition:border-color .15s;background:var(--white);
+}
+.field-input:focus{border-color:var(--indigo);}
+.field-select{
+  width:100%;padding:10px 32px 10px 14px;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  font-family:var(--font);font-size:.88rem;color:var(--text);
+  appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
+  cursor:pointer;outline:none;transition:border-color .15s;
+}
+.field-select:focus{border-color:var(--indigo);}
+
+/*───────────────────────────────────────────
+  TABLE CARD
+───────────────────────────────────────────*/
+.tcard{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;}
+.tbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:10px;flex-wrap:wrap;}
+.tbar-right{display:flex;align-items:center;gap:8px;}
+.tbar-icon{
+  width:32px;height:32px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text3);border:1px solid var(--border);
+  transition:color .15s,border-color .15s;
+}
+.tbar-icon:hover{color:var(--indigo);border-color:var(--indigo);}
+.tbar-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;}
+.tbar-info{font-size:.76rem;color:var(--text3);font-weight:500;}
+
+.twrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{
+  padding:10px 16px;text-align:left;
+  font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text3);background:var(--bg);white-space:nowrap;border-bottom:1px solid var(--border);
+}
+td{padding:13px 16px;font-size:.83rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#fafbff;}
+
+/* Link cell */
+.link-cell{color:var(--indigo);font-weight:600;cursor:pointer;text-decoration:none;}
+.link-cell:hover{text-decoration:underline;}
+
+/* action icons */
+.tact{display:flex;align-items:center;gap:8px;}
+.tact-btn{
+  width:28px;height:28px;border-radius:6px;border:none;background:transparent;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .15s;color:var(--text3);
+}
+.tact-btn:hover{background:var(--bg);color:var(--text);}
+.tact-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;}
+.tact-btn.edit:hover{color:var(--indigo);}
+.tact-btn.del:hover{color:var(--red);}
+.tact-btn.view:hover{color:var(--cyan);}
+
+/* Table user cell */
+.tu{display:flex;align-items:center;gap:10px;}
+.tuav{width:28px;height:28px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.68rem;flex-shrink:0;}
+
+/* Pagination */
+.pagi{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--border);}
+.pagi-info{font-size:.76rem;color:var(--text3);}
+.pagi-btns{display:flex;gap:4px;}
+.pb{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--text2);transition:all .15s;}
+.pb:hover{border-color:var(--indigo);color:var(--indigo);background:var(--indigo-lt);}
+.pb.active{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+
+/* Pagination arrow icons */
+.pb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;}
+
+/*───────────────────────────────────────────
+  CARD COMPONENT
+───────────────────────────────────────────*/
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;}
+.card-hd{padding:16px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.card-title{font-size:.95rem;font-weight:700;letter-spacing:-.2px;}
+.card-sub{font-size:.74rem;color:var(--text2);margin-top:3px;}
+.card-bd{padding:14px 18px 18px;}
+
+/*───────────────────────────────────────────
+  STAT CARDS
+───────────────────────────────────────────*/
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;}
+.scard{
+  background:var(--white);border-radius:var(--r);padding:15px 16px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  transition:transform .18s,box-shadow .18s;
+  position:relative;overflow:hidden;cursor:default;
+}
+.scard:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.scard-dots{position:absolute;top:10px;right:12px;display:flex;gap:3px;opacity:.25;}
+.scard-dots span{width:3px;height:3px;border-radius:50%;background:var(--text3);display:block;}
+.sic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;}
+.si-b{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:var(--indigo);}
+.si-o{background:linear-gradient(135deg,#fef3c7,#fed7aa);color:#d97706;}
+.si-p{background:linear-gradient(135deg,#fce7f3,#e9d5ff);color:#9333ea;}
+.si-g{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);color:var(--text2);}
+.si-e{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#059669;}
+.sinfo{flex:1;min-width:0;}
+.slbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sval{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;line-height:1;}
+
+/*───────────────────────────────────────────
+  GRIDS
+───────────────────────────────────────────*/
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.glob{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-bottom:16px;}
+
+/* LIVE badge */
+.live{display:flex;align-items:center;gap:6px;background:var(--green-lt);border:1px solid rgba(34,197,94,.2);color:#15803d;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;flex-shrink:0;}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:ld 2s infinite;}
+@keyframes ld{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.5);}}
+
+/*───────────────────────────────────────────
+  CONSENT RADIAL CHART
+───────────────────────────────────────*/
+.con-body{display:flex;align-items:center;padding:6px 18px 20px;}
+.con-chart{position:relative;width:240px;height:240px;flex-shrink:0;}
+.con-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;}
+.con-num{font-size:2.2rem;font-weight:800;letter-spacing:-.5px;line-height:1;}
+.con-lbl{font-size:.66rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+.con-leg{flex:1;display:flex;flex-direction:column;gap:3px;padding-left:4px;}
+.cl-row{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:var(--r-sm);cursor:default;transition:background .15s;}
+.cl-row:hover{background:var(--bg);}
+.cl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.cl-name{font-size:.81rem;font-weight:500;color:var(--text2);flex:1;}
+.cl-pct{font-size:.78rem;font-weight:800;min-width:34px;text-align:right;}
+.cl-cnt{font-size:.74rem;color:var(--text3);min-width:26px;text-align:right;}
+
+/*───────────────────────────────────────────
+  TPP LOLLIPOP
+───────────────────────────────────────*/
+.tpp-leg{display:flex;gap:14px;margin-bottom:12px;}
+.tl-item{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--text2);}
+.tl-dot{width:8px;height:8px;border-radius:50%;}
+.tpp-axis{display:flex;justify-content:space-between;padding-left:152px;padding-right:42px;margin-bottom:6px;}
+.taxis-lbl{font-size:.64rem;color:var(--text3);font-weight:500;}
+.tpp-rows{display:flex;flex-direction:column;gap:14px;}
+.trow{display:flex;align-items:flex-start;}
+.tmeta{width:150px;flex-shrink:0;padding-right:10px;}
+.tmname{font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:7px;color:var(--text);}
+.tm-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tmsub{font-size:.68rem;color:var(--text3);padding-left:15px;margin-top:1px;}
+.tmtotal{font-size:.68rem;color:var(--text3);padding-left:15px;}
+.tbars{flex:1;display:flex;flex-direction:column;gap:5px;padding-right:42px;}
+.tlolli{position:relative;height:14px;display:flex;align-items:center;}
+.tline{height:1.5px;border-radius:99px;opacity:.55;position:relative;}
+.tcircle{
+  position:absolute;right:-5px;top:50%;transform:translateY(-50%);
+  width:9px;height:9px;border-radius:50%;
+  box-shadow:0 0 0 2px var(--white);
+}
+.tval{position:absolute;right:-38px;font-size:.7rem;font-weight:800;color:var(--text);white-space:nowrap;}
+
+/*───────────────────────────────────────────
+  LOB DISTRIBUTION
+───────────────────────────────────────*/
+.lob-list{display:flex;flex-direction:column;gap:14px;padding:10px 18px 0;}
+.lob-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.lob-left{display:flex;align-items:center;gap:8px;}
+.lob-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.lob-name{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+.lob-pol{font-size:.7rem;color:var(--text3);}
+.lob-pct{font-size:.88rem;font-weight:800;}
+.lob-track{height:7px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.lob-fill{height:100%;border-radius:99px;transition:width .9s ease;}
+
+.lob-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px 18px;border-top:1px solid var(--border);margin-top:12px;
+}
+.lob-total-lbl{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.lob-total-val{font-size:1.4rem;font-weight:800;letter-spacing:-.4px;margin-top:2px;}
+.summary-btn{
+  padding:7px 18px;background:var(--white);border:1.5px solid var(--border2);
+  border-radius:var(--r-sm);font-family:var(--font);font-size:.78rem;font-weight:700;
+  color:var(--text);letter-spacing:.04em;cursor:pointer;transition:all .15s;
+}
+.summary-btn:hover{border-color:var(--indigo);color:var(--indigo);}
+
+/*───────────────────────────────────────────
+  API SUCCESS CARD
+───────────────────────────────────────*/
+.api-card{
+  background:linear-gradient(145deg,#0d1230,#161c4f 50%,#0f1635);
+  border:1px solid rgba(99,102,241,.2);color:#fff;
+}
+.api-card .card-title{color:#fff;}
+.api-card .card-sub{color:rgba(255,255,255,.4);}
+.api-healthy{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.25);
+  color:#4ade80;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;flex-shrink:0;
+}
+.api-stats{display:flex;justify-content:center;gap:44px;padding:4px 0 20px;}
+.api-stat-val{font-size:1.35rem;font-weight:800;line-height:1;}
+.api-stat-val.s{color:#4ade80;}
+.api-stat-val.f{color:#f87171;}
+.api-stat-lbl{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px;display:flex;align-items:center;gap:5px;}
+.api-stat-lbl .dot{width:6px;height:6px;border-radius:50%;}
+.dot-s{background:#4ade80;}
+.dot-f{background:#f87171;}
+
+/*───────────────────────────────────────────
+  BUBBLE STATUS (quote status)
+───────────────────────────────────────*/
+.bubble-row{display:flex;align-items:center;justify-content:center;gap:18px;padding:16px 18px 6px;}
+.bubble{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.bubble-leg{display:flex;justify-content:center;gap:16px;padding:4px 0 16px;}
+.bl{display:flex;align-items:center;gap:5px;font-size:.74rem;font-weight:500;color:var(--text2);}
+.bl-dot{width:7px;height:7px;border-radius:50%;}
+.bl-n{font-weight:800;color:var(--text);}
+
+/*───────────────────────────────────────────
+  DATA TRANSFORMATION WIZARD TABS
+───────────────────────────────────────*/
+.wiz-tabs{
+  display:flex;background:#1a1f4e;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.wiz-tab{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 16px;font-size:.8rem;font-weight:600;
+  cursor:pointer;color:rgba(255,255,255,.4);
+  border-right:1px solid rgba(255,255,255,.06);
+  transition:color .15s;
+  user-select:none;position:relative;
+}
+.wiz-tab:last-child{border-right:none;}
+.wiz-tab.active{
+  background:linear-gradient(135deg,#f59e0b,#ef8c00);
+  color:#fff;
+}
+.wiz-tab.done{color:rgba(255,255,255,.6);}
+.wiz-tab .wnum{
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:800;flex-shrink:0;
+}
+.wiz-tab.active .wnum{background:rgba(255,255,255,.25);}
+.wiz-tab.done .wnum{background:rgba(34,197,94,.3);color:#4ade80;}
+.wiz-tab svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/* Filter bar inside wizard */
+.wiz-filters{
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;
+  border-bottom:1px solid var(--border);background:var(--white);
+}
+.wf-item{padding:12px 16px;border-right:1px solid var(--border);}
+.wf-item:last-child{border-right:none;}
+.wf-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.wf-val{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.84rem;font-weight:600;color:var(--text);cursor:pointer;
+}
+.wf-val svg{width:13px;height:13px;fill:none;stroke:var(--text3);stroke-width:2.5;}
+
+/* Schema objects */
+.schema-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+}
+.schema-title{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;}
+.schema-count{
+  background:var(--indigo);color:#fff;
+  font-size:.6rem;font-weight:800;padding:2px 7px;border-radius:99px;
+}
+.schema-actions{display:flex;gap:8px;}
+
+.schema-list{display:flex;flex-direction:column;}
+.sobj-row{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+}
+.sobj-row:last-child{border-bottom:none;}
+.sobj-row:hover{background:#fafbff;}
+.sobj-num{
+  width:24px;height:24px;border-radius:7px;background:var(--indigo);
+  color:#fff;font-size:.7rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sobj-icons{color:var(--text3);display:flex;gap:2px;}
+.sobj-icons svg{width:13px;height:13px;}
+.sobj-name{font-size:.88rem;font-weight:700;flex:1;}
+.sobj-type{
+  font-size:.64rem;font-weight:700;letter-spacing:.06em;
+  padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--text2);border:1px solid var(--border);
+}
+.sobj-collapse{color:var(--text3);display:flex;align-items:center;gap:4px;font-size:.76rem;font-weight:600;}
+.sobj-collapse svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/* Code block (dark) */
+.code-block{
+  background:#12141e;border-radius:var(--r-sm);overflow:hidden;
+  margin:0 20px 16px;
+}
+.code-dots{display:flex;gap:6px;padding:10px 14px 6px;}
+.code-dot{width:10px;height:10px;border-radius:50%;}
+.code-edit-btn{
+  position:absolute;top:10px;right:14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);font-size:.7rem;font-weight:700;
+  padding:4px 12px;border-radius:5px;cursor:pointer;
+  display:flex;align-items:center;gap:5px;
+}
+.code-edit-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.code-content{
+  padding:8px 16px 16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  line-height:1.7;color:#a8b2d8;
+}
+.code-k{color:#ff9f9f;}
+.code-s{color:#a8ff78;}
+.code-n{color:#79d5f7;}
+
+/* API Field Mapping */
+.fmap-container{display:flex;height:100%;min-height:500px;}
+.fmap-left{width:320px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.fmap-right{flex:1;min-width:0;display:flex;flex-direction:column;}
+.fmap-list-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg);}
+.fmap-col-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--border);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.fmap-row{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:12px;padding:10px 20px;border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+.fmap-row:last-child{border-bottom:none;}
+.fmap-row:hover{background:#fafbff;}
+.fmap-num{font-size:.7rem;color:var(--text3);margin-right:6px;}
+.fmap-field-name{font-size:.82rem;font-weight:600;}
+.fmap-field-sub{font-size:.66rem;color:var(--text3);font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.fmap-arrow{display:flex;align-items:center;gap:4px;color:var(--text3);}
+.fmap-arrow svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+.fmap-drop{
+  border:1.5px dashed var(--border);border-radius:var(--r-sm);
+  padding:8px 12px;font-size:.78rem;color:var(--text3);
+  text-align:center;cursor:pointer;transition:all .15s;
+}
+.fmap-drop:hover{border-color:var(--indigo);color:var(--indigo);}
+.fmap-drop.filled{border-style:solid;border-color:var(--green);background:var(--green-lt);color:#15803d;text-align:left;}
+.fmap-drop.filled-done{display:flex;align-items:center;gap:6px;}
+.fmap-drop.filled-done svg{width:14px;height:14px;fill:none;stroke:var(--green);stroke-width:2;}
+.fmap-progress{padding:10px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.fmap-pct{font-size:.76rem;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:6px;}
+.fmap-pct svg{width:10px;height:10px;}
+
+/* LFI Fields panel */
+.lfi-panel{width:290px;flex-shrink:0;border-left:1px solid var(--border);display:flex;flex-direction:column;}
+.lfi-header{padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg);font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;}
+.lfi-count{font-size:.7rem;font-weight:800;color:var(--indigo);}
+.lfi-section{border-bottom:1px solid var(--border);}
+.lfi-section-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 14px;cursor:pointer;font-size:.8rem;font-weight:700;
+  transition:background .15s;
+}
+.lfi-section-hd:hover{background:var(--bg);}
+.lfi-section-hd svg{width:13px;height:13px;fill:none;stroke:var(--text3);stroke-width:2.5;}
+.lfi-item{
+  padding:7px 24px;font-size:.8rem;cursor:pointer;color:var(--indigo);
+  font-weight:600;transition:background .15s;
+}
+.lfi-item:hover{background:var(--indigo-lt);}
+.lfi-item.active{color:var(--indigo);font-weight:700;}
+
+/* Data mapping */
+.dmap-container{display:flex;height:100%;}
+.dmap-left{width:330px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.dmap-list-hd{padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:space-between;}
+.dmap-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+  font-size:.82rem;font-weight:500;
+}
+.dmap-item:hover{background:var(--bg);}
+.dmap-item.active{background:var(--indigo-lt);color:var(--indigo);font-weight:600;}
+.dmap-item .sobj-num{background:var(--text3);}
+.dmap-item.active .sobj-num{background:var(--indigo);}
+.dmap-right{flex:1;min-width:0;display:flex;flex-direction:column;}
+.dmap-content-hd{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg);}
+.dmap-title{font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+.dmap-cnt{font-size:.7rem;color:var(--text3);font-weight:600;}
+.dmap-col-hd{display:grid;grid-template-columns:1fr 1fr auto;padding:9px 20px;border-bottom:1px solid var(--border);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.dmap-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:11px 20px;border-bottom:1px solid var(--border);transition:background .15s;}
+.dmap-row:last-child{border-bottom:none;}
+.dmap-row:hover{background:#fafbff;}
+.dmap-cell-num{font-size:.72rem;color:var(--text3);margin-right:6px;}
+.dmap-cell-name{font-size:.84rem;font-weight:600;}
+.dmap-input{
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  padding:6px 12px;font-family:var(--font);font-size:.8rem;
+  color:var(--text3);outline:none;width:100%;
+  transition:border-color .15s;background:var(--white);
+}
+.dmap-input:focus{border-color:var(--indigo);color:var(--text);}
+.dmap-input::placeholder{color:var(--text3);}
+.toggle-switch{position:relative;width:36px;height:20px;flex-shrink:0;}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{
+  position:absolute;inset:0;border-radius:99px;
+  background:#e2e8f0;cursor:pointer;transition:background .15s;
+}
+.toggle-track::after{
+  content:'';position:absolute;width:14px;height:14px;border-radius:50%;
+  background:#fff;top:3px;left:3px;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s;
+}
+input:checked+.toggle-track{background:var(--indigo);}
+input:checked+.toggle-track::after{transform:translateX(16px);}
+
+/* JSON upload panel */
+.json-upload{
+  flex:1;border:2px dashed var(--border);border-radius:var(--r);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;cursor:pointer;transition:border-color .15s;margin:16px;
+  background:var(--bg);
+}
+.json-upload:hover{border-color:var(--indigo);}
+.upload-icon{
+  width:56px;height:56px;border-radius:50%;
+  border:2px dashed var(--indigo);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--indigo);
+}
+.upload-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;}
+.upload-title{font-size:.9rem;font-weight:700;color:var(--text);}
+.upload-ext{font-size:.75rem;color:var(--text3);font-weight:600;letter-spacing:.06em;}
+.browse-btn{
+  padding:7px 18px;border-radius:99px;
+  border:1.5px solid var(--border2);background:var(--white);
+  font-family:var(--font);font-size:.8rem;font-weight:700;
+  color:var(--text);cursor:pointer;transition:all .15s;
+}
+.browse-btn:hover{border-color:var(--indigo);color:var(--indigo);}
+
+/* JSON preview panel */
+.json-preview{
+  flex:1;background:#12141e;border-radius:var(--r);overflow:hidden;margin:16px;
+  display:flex;flex-direction:column;
+}
+.jp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.jp-title{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.6);}
+.jp-title svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+.jp-copy{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);font-size:.7rem;font-weight:700;
+  padding:4px 10px;border-radius:5px;cursor:pointer;
+}
+.jp-copy svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.jp-body{
+  flex:1;overflow-y:auto;padding:12px 16px;
+  font-family:'Courier New',monospace;font-size:.78rem;line-height:1.8;color:#a8b2d8;
+}
+.jp-line-num{color:rgba(255,255,255,.2);margin-right:16px;user-select:none;}
+.jp-footer{
+  display:flex;align-items:center;gap:16px;
+  padding:7px 16px;background:rgba(99,102,241,.25);border-top:1px solid rgba(255,255,255,.06);
+  font-size:.72rem;font-weight:700;
+}
+.jp-foot-tag{color:#a5b4fc;}
+.jp-foot-lines{color:rgba(255,255,255,.4);}
+.jp-foot-enc{color:rgba(255,255,255,.4);}
+
+/*───────────────────────────────────────────
+  API VERSIONING PAGE
+───────────────────────────────────────*/
+.avform{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  background:var(--white);border-bottom:1px solid var(--border);
+}
+.avf-cell{padding:14px 16px;border-right:1px solid var(--border);}
+.avf-cell:last-child{border-right:none;}
+.avf-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.avf-sel{
+  width:100%;appearance:none;
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border:1.5px solid var(--border);border-radius:var(--r-sm);
+  padding:8px 28px 8px 10px;font-family:var(--font);font-size:.84rem;font-weight:600;
+  color:var(--text);cursor:pointer;outline:none;
+}
+.avf-sel:focus{border-color:var(--indigo);}
+.avf-active{border:1.5px solid var(--indigo);border-radius:var(--r-sm);padding:8px 28px 8px 10px;
+  font-family:var(--font);font-size:.84rem;font-weight:700;color:var(--indigo);background:var(--indigo-lt);}
+
+/* API versioning table actions */
+.av-actions{display:flex;align-items:center;gap:8px;}
+.av-btn{
+  display:flex;align-items:center;gap:5px;
+  font-size:.72rem;font-weight:700;cursor:pointer;
+  padding:4px 0;border:none;background:none;font-family:var(--font);
+  transition:opacity .15s;
+}
+.av-btn:hover{opacity:.7;}
+.av-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;}
+.av-btn.edit{color:var(--indigo);}
+.av-btn.del{color:var(--red);}
+.av-btn.go{color:var(--green);}
+.av-btn.view{color:var(--cyan);}
+.av-btn.create{color:var(--indigo);}
+.av-btn.dep{color:var(--red);}
+.av-sep{color:var(--border2);font-size:.8rem;}
+
+/* API name cell */
+.av-path{font-size:.84rem;font-weight:700;color:var(--indigo);cursor:pointer;}
+.av-path:hover{text-decoration:underline;}
+.av-path-sub{font-size:.72rem;color:var(--text3);margin-top:2px;}
+
+/* filter row above table */
+.av-filter-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border-bottom:1px solid var(--border);background:var(--white);
+}
+.av-filter-input{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:7px 14px;
+  width:260px;
+}
+.av-filter-input svg{width:14px;height:14px;fill:none;stroke:var(--text3);stroke-width:2;}
+.av-filter-input input{border:none;background:transparent;font-family:var(--font);font-size:.82rem;color:var(--text);outline:none;flex:1;}
+.av-filter-input input::placeholder{color:var(--text3);}
+.av-match{font-size:.8rem;font-weight:600;color:var(--text2);}
+.av-icons{display:flex;gap:6px;}
+.av-icons .tbar-icon{border:none;background:none;}
+
+/*───────────────────────────────────────────
+  QUOTATION DETAIL
+───────────────────────────────────────*/
+.quote-info-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--white);border-bottom:1px solid var(--border);}
+.qi-cell{padding:16px 18px;border-right:1px solid var(--border);}
+.qi-cell:last-child{border-right:none;}
+.qi-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.qi-lbl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;}
+.qi-val{font-size:.94rem;font-weight:700;color:var(--text);}
+.qi-copy{margin-left:6px;cursor:pointer;color:var(--text3);}
+.qi-copy svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+
+.quote-body{display:grid;grid-template-columns:320px 1fr;gap:0;flex:1;min-height:0;}
+.quote-parts{border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--white);}
+.qp-header{padding:14px 16px;border-bottom:1px solid var(--border);}
+.qp-title{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.qp-sub{font-size:.72rem;color:var(--text3);margin-top:2px;}
+.qp-list{padding:10px 10px;display:flex;flex-direction:column;gap:6px;}
+.qp-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:var(--r-sm);
+  cursor:pointer;font-size:.84rem;font-weight:600;color:var(--text2);
+  transition:background .15s;
+}
+.qp-item:hover{background:var(--bg);}
+.qp-item.active{background:var(--indigo);color:#fff;}
+.qp-item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+
+.quote-explorer{display:flex;flex-direction:column;padding:20px 24px;overflow-y:auto;}
+.qe-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.qe-icon{
+  width:40px;height:40px;border-radius:10px;background:var(--indigo-lt);color:var(--indigo);
+  display:flex;align-items:center;justify-content:center;
+}
+.qe-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;}
+.qe-title{font-size:.95rem;font-weight:800;}
+.qe-sub{font-size:.72rem;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.qe-green-icon{
+  width:34px;height:34px;border-radius:var(--r-sm);background:var(--green-lt);color:var(--green-dk);
+  display:flex;align-items:center;justify-content:center;
+}
+.qe-green-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;}
+.qe-cols{display:grid;grid-template-columns:1fr 1fr;padding:6px 0;border-bottom:1px solid var(--border);}
+.qe-col-hd{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:6px 0;}
+.qe-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:11px 0;border-bottom:1px solid var(--border);
+  align-items:center;transition:background .15s;
+}
+.qe-row:last-child{border-bottom:none;}
+.qe-row:hover{background:var(--bg);}
+.qe-field-name{font-size:.84rem;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px;}
+.qe-field-name .expand-btn{
+  width:20px;height:20px;border-radius:5px;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  color:var(--text3);border:1px solid var(--border);flex-shrink:0;
+}
+.qe-field-name .expand-btn svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.5;}
+.qe-val-tag{
+  display:inline-flex;padding:3px 12px;border-radius:5px;
+  font-size:.78rem;font-weight:600;background:var(--bg);color:var(--text2);border:1px solid var(--border);
+}
+.qe-val-tag.string{background:#f0fdf4;color:#166534;border-color:#bbf7d0;}
+.qe-val-tag.ref{background:var(--indigo-lt);color:var(--indigo);border-color:#c7d2fe;}
+.qe-val-tag.type{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+.qe-empty{color:var(--text3);font-size:.82rem;display:flex;align-items:center;gap:4px;}
+
+/*───────────────────────────────────────────
+  CONSENT MANAGEMENT PAGE
+───────────────────────────────────────*/
+.con-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:0;}
+.con-tab{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 18px;font-size:.84rem;font-weight:600;
+  cursor:pointer;color:var(--text3);position:relative;
+  transition:color .15s;
+}
+.con-tab:hover{color:var(--text2);}
+.con-tab.active{color:var(--indigo);}
+.con-tab.active::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;
+  background:var(--indigo);border-radius:1px;
+}
+.con-tab svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/*───────────────────────────────────────────
+  CONSENT DETAIL PAGE
+───────────────────────────────────────*/
+.cd-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.cd-tag{
+  display:flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:99px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);font-size:.72rem;font-weight:600;
+}
+.cd-tag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.db-3panel{display:flex;gap:0;margin-top:10px;}
+.db-3panel-item{text-align:center;padding:0 18px;border-right:1px solid rgba(255,255,255,.1);}
+.db-3panel-item:last-child{border-right:none;}
+.db-3p-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.db-3p-val{font-size:.9rem;font-weight:700;color:#fff;margin-top:3px;}
+
+.cd-info-row{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:0;
+  background:var(--white);border-bottom:1px solid var(--border);
+}
+.cd-info-cell{padding:14px 16px;border-right:1px solid var(--border);}
+.cd-info-cell:last-child{border-right:none;}
+.cd-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.cd-val{font-size:.84rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;}
+.cd-val.status-auth{color:var(--green);}
+.cd-val svg{width:12px;height:12px;}
+
+.cd-body{display:grid;grid-template-columns:1fr 1.2fr;gap:0;flex:1;min-height:0;}
+.cd-policy-panel{border-right:1px solid var(--border);background:var(--white);}
+.shared-panel{padding:20px 24px;overflow-y:auto;background:var(--white);}
+
+.cd-policy-tabs{display:flex;gap:0;padding:10px 14px 0;border-bottom:1px solid var(--border);}
+.cp-tab{
+  display:flex;align-items:center;gap:6px;padding:7px 14px;
+  font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text3);
+  border-radius:var(--r-sm) var(--r-sm) 0 0;transition:all .15s;border:1px solid transparent;
+  border-bottom:none;
+}
+.cp-tab:hover{color:var(--text2);background:var(--bg);}
+.cp-tab.active{color:var(--green-dk);background:var(--white);border-color:var(--border);border-bottom-color:var(--white);}
+.cp-tab svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;}
+
+.policy-card{
+  margin:16px;border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(145deg,#0d1230,#1a1f4e);
+}
+.pc-inner{padding:16px 18px;}
+.pc-plan-type{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:2px;}
+.pc-plan-name{font-size:1.2rem;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:space-between;}
+.pc-plan-num{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:10px;}
+.pc-plan-numval{font-size:.84rem;font-weight:700;color:#fff;}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;gap:4px;}
+.pc-row{font-size:.72rem;color:rgba(255,255,255,.5);}
+.pc-val{font-size:.82rem;font-weight:700;color:#fff;}
+.pc-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px;background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.06);
+}
+.pc-enc{font-size:.7rem;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:5px;}
+.pc-enc svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.pc-viewbtn{font-size:.76rem;font-weight:700;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px;cursor:pointer;}
+.pc-viewbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+
+/* Shared info */
+.si-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.si-title{font-size:.95rem;font-weight:800;}
+.si-sub{font-size:.72rem;color:var(--text2);margin-top:2px;}
+.si-active{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(34,197,94,.1);color:var(--green);
+  font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px;
+  border:1px solid rgba(34,197,94,.2);
+}
+.si-section{border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:8px;overflow:hidden;}
+.si-section-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;cursor:pointer;
+  background:var(--white);transition:background .15s;
+}
+.si-section-hd:hover{background:var(--bg);}
+.si-section-title{font-size:.84rem;font-weight:600;display:flex;align-items:center;gap:7px;}
+.si-section-title .si-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.si-section-title .si-dot.amber{background:var(--amber);}
+.si-section-cnt{font-size:.72rem;color:var(--text3);font-weight:600;}
+.si-section-chev svg{width:13px;height:13px;fill:none;stroke:var(--text3);stroke-width:2.5;}
+
+/*───────────────────────────────────────────
+  AUDIT LOGS PAGE (actual design)
+───────────────────────────────────────*/
+.audit-table-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+}
+
+/*───────────────────────────────────────────
+  AUDIT LOG DETAIL PAGE
+───────────────────────────────────────*/
+.alog-detail-grid{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+  background:var(--white);border-bottom:1px solid var(--border);
+}
+.ald-cell{padding:15px 16px;border-right:1px solid var(--border);}
+.ald-cell:last-child{border-right:none;}
+.ald-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.ald-lbl svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.ald-val{font-size:.88rem;font-weight:700;color:var(--text);}
+
+.alog-panels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:20px;flex:1;}
+.alp{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;}
+.alp-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.alp-title{font-size:.84rem;font-weight:700;}
+.alp-copy{
+  display:flex;align-items:center;gap:5px;
+  background:var(--bg);border:1px solid var(--border);
+  font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:5px;cursor:pointer;color:var(--text2);
+}
+.alp-copy svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;}
+.alp-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);}
+.alp-empty svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;opacity:.3;}
+.alp-code{flex:1;background:#12141e;overflow-y:auto;}
+.alp-code-inner{padding:14px 16px;font-family:'Courier New',monospace;font-size:.78rem;line-height:1.8;color:#a8b2d8;}
+
+/*───────────────────────────────────────────
+  USER EDIT FORM
+───────────────────────────────────────*/
+.user-edit-wrap{
+  background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;
+}
+.user-edit-body{display:grid;grid-template-columns:280px 1fr;min-height:400px;}
+.uef-left{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 24px;border-right:1px solid var(--border);
+  background:var(--bg);
+}
+.uef-avatar{
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,#e2e8f0,#cbd5e1);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.uef-avatar svg{width:60px;height:60px;fill:none;stroke:var(--text3);stroke-width:1.5;}
+.uef-name{font-size:1.4rem;font-weight:800;letter-spacing:-.3px;}
+.uef-role{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-top:4px;}
+.uef-right{padding:28px 32px;}
+.uef-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
+.uef-actions{display:flex;justify-content:flex-end;gap:10px;padding:16px 32px;border-top:1px solid var(--border);}
+
+/*───────────────────────────────────────────
+  REPORTS PAGE
+───────────────────────────────────────*/
+.rpt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.rpt-card{
+  background:var(--white);border-radius:var(--r);border:1px solid var(--border);
+  box-shadow:var(--shadow);padding:20px;cursor:pointer;
+  transition:transform .18s,box-shadow .18s;
+}
+.rpt-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.rpt-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.rpt-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;}
+.rpt-title{font-size:.9rem;font-weight:700;margin-bottom:6px;}
+.rpt-desc{font-size:.76rem;color:var(--text2);line-height:1.55;}
+.rpt-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;}
+.rpt-date{font-size:.7rem;color:var(--text3);}
+.rpt-arr{color:var(--indigo);}
+.rpt-arr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;}
+
+/*───────────────────────────────────────────
+  API MONITORING
+───────────────────────────────────────*/
+.am-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
+.am-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);padding:16px 18px;}
+.am-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.am-val{font-size:1.45rem;font-weight:800;letter-spacing:-.3px;}
+.am-trend{font-size:.72rem;font-weight:600;margin-top:4px;}
+.am-up{color:var(--green);}
+.am-dn{color:var(--red);}
+
+.am-log-row{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;
+  border-radius:var(--r-sm);background:var(--bg);
+  transition:background .15s;cursor:default;margin-bottom:6px;
+}
+.am-log-row:hover{background:var(--indigo-lt);}
+.am-method{font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:5px;min-width:44px;text-align:center;}
+.am-path{flex:1;font-size:.79rem;color:var(--text2);}
+.am-status{font-size:.74rem;font-weight:800;min-width:30px;text-align:center;}
+.am-ms{font-size:.72rem;font-weight:600;color:var(--text2);min-width:50px;text-align:right;}
+.am-time{font-size:.7rem;color:var(--text3);min-width:60px;text-align:right;}
+.mget{background:var(--green-lt);color:#15803d;}
+.mpost{background:rgba(91,91,214,.12);color:var(--indigo);}
+.mput{background:var(--amber-lt);color:#b45309;}
+.mdel{background:var(--red-lt);color:#dc2626;}
+
+/*───────────────────────────────────────────
+  ANIMATIONS
+───────────────────────────────────────*/
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.page.active .page-inner > *:nth-child(1){animation:fadeUp .28s ease both 0ms;}
+.page.active .page-inner > *:nth-child(2){animation:fadeUp .28s ease both 35ms;}
+.page.active .page-inner > *:nth-child(3){animation:fadeUp .28s ease both 70ms;}
+.page.active .page-inner > *:nth-child(4){animation:fadeUp .28s ease both 105ms;}
+.page.active .page-inner > *:nth-child(5){animation:fadeUp .28s ease both 140ms;}
+.page.active .dark-banner{animation:fadeUp .28s ease both 0ms;}
+.page.active .wiz-tabs{animation:fadeUp .28s ease both 30ms;}
+
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text3);}
+</style>
+</head>
+<body>
+
+<!--═══════════════════════════════════
+  SIDEBAR
+═══════════════════════════════════-->
+<aside class="sidebar" id="sidebar">
+  <div class="ctoggle" id="ctoggle">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  </div>
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-icon-wrap">
+      <!-- Heart logo matching n-sure exactly -->
+      <svg viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17 29C17 29 3.5 21 3.5 12.5C3.5 8.4 6.9 5 11 5C13.6 5 15.8 6.4 17 8.5C18.2 6.4 20.4 5 23 5C27.1 5 30.5 8.4 30.5 12.5C30.5 21 17 29 17 29Z" fill="#fee2e2"/>
+        <path d="M17 27C17 27 5 20 5 12.5C5 9.5 7.5 7 10.5 7" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <circle cx="9.5" cy="16" r="2" fill="#ef4444" opacity=".7"/>
+        <circle cx="13.5" cy="21" r="1.5" fill="#f97316" opacity=".8"/>
+        <circle cx="19.5" cy="22" r="2" fill="#22c55e" opacity=".9"/>
+        <circle cx="24.5" cy="17" r="1.5" fill="#6366f1" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="bw">
+      <div class="bname">n-sure</div>
+      <div class="bsub">OFI Platform</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="ni active" data-page="dashboard">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+      <span class="nlbl">Dashboard</span>
+    </div>
+    <div class="ni" data-page="user-creation">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+      <span class="nlbl">User Creation</span>
+    </div>
+    <div class="ni" data-page="consent-management">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <span class="nlbl">Consent Management</span>
+      <span class="nbadge r">12</span>
+    </div>
+    <div class="ni" data-page="quotation-management">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <span class="nlbl">Quotation Management</span>
+    </div>
+    <div class="ni" data-page="api-versioning">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      <span class="nlbl">API Versioning</span>
+    </div>
+    <div class="ni" data-page="api-monitoring">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      <span class="nlbl">API Monitoring</span>
+    </div>
+    <div class="ni" data-page="reports">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+      <span class="nlbl">Reports</span>
+    </div>
+    <div class="ni" data-page="audit-logs">
+      <span class="ni-ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <span class="nlbl">Audit Logs</span>
+    </div>
+  </nav>
+</aside>
+
+<!--═══════════════════════════════════
+  MAIN
+═══════════════════════════════════-->
+<main class="main">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="tb-icon"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
+    <div class="user-chip">
+      <div class="uinfo" style="text-align:right">
+        <div class="uname">John Doe</div>
+        <div class="urole">Admin</div>
+      </div>
+      <div class="uav">JD<div class="uav-dot"></div></div>
+      <div class="uchev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+  </header>
+
+  <!--────────────────────────────────
+    DASHBOARD
+  ────────────────────────────────-->
+  <div class="page active" id="page-dashboard">
+    <div class="page-inner">
+      <!-- Title row -->
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px">
+        <div>
+          <div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">Dashboard</div>
+          <div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Operational Dynamics &amp; Metrics</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <select class="sel"><option>FY 2026</option><option>FY 2025</option></select>
+          <select class="sel"><option>February</option><option>January</option><option>March</option></select>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="scard"><div class="scard-dots"><span></span><span></span><span></span></div>
+          <div class="sic si-b"><svg viewBox="0 0 24 24"><rect x="18" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="2" y="13" width="4" height="8"/></svg></div>
+          <div class="sinfo"><div class="slbl">Active Con…</div><div class="sval">527</div></div>
+        </div>
+        <div class="scard"><div class="scard-dots"><span></span><span></span><span></span></div>
+          <div class="sic si-o"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="sinfo"><div class="slbl">Revoked</div><div class="sval">98</div></div>
+        </div>
+        <div class="scard"><div class="scard-dots"><span></span><span></span><span></span></div>
+          <div class="sic si-p"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="sinfo"><div class="slbl">Expired</div><div class="sval">30,469</div></div>
+        </div>
+        <div class="scard"><div class="scard-dots"><span></span><span></span><span></span></div>
+          <div class="sic si-g"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg></div>
+          <div class="sinfo"><div class="slbl">Suspended</div><div class="sval">0</div></div>
+        </div>
+        <div class="scard"><div class="scard-dots"><span></span><span></span><span></span></div>
+          <div class="sic si-e"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div>
+          <div class="sinfo"><div class="slbl">Quotes</div><div class="sval">2,642</div></div>
+        </div>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="g2">
+        <!-- Consent Analysis -->
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">Consent Analysis</div><div class="card-sub">Radial breakdown by authorization status</div></div>
+            <div class="live"><span class="ldot"></span>LIVE</div>
+          </div>
+          <div class="con-body">
+            <div class="con-chart">
+              <div id="consentRadial" style="width:240px;height:240px"></div>
+              <div class="con-center"><div class="con-num">700</div><div class="con-lbl">total</div></div>
+            </div>
+            <div class="con-leg">
+              <div class="cl-row"><div class="cl-dot" style="background:#5b5bd6"></div><div class="cl-name">Authorized</div><div class="cl-pct" style="color:#5b5bd6">50%</div><div class="cl-cnt">350</div></div>
+              <div class="cl-row"><div class="cl-dot" style="background:#ef4444"></div><div class="cl-name">Revoked</div><div class="cl-pct" style="color:#ef4444">17%</div><div class="cl-cnt">120</div></div>
+              <div class="cl-row"><div class="cl-dot" style="background:#94a3b8"></div><div class="cl-name">Suspended</div><div class="cl-pct" style="color:#94a3b8">11%</div><div class="cl-cnt">80</div></div>
+              <div class="cl-row"><div class="cl-dot" style="background:#06b6d4"></div><div class="cl-name">Awaiting</div><div class="cl-pct" style="color:#06b6d4">7%</div><div class="cl-cnt">50</div></div>
+              <div class="cl-row"><div class="cl-dot" style="background:#f59e0b"></div><div class="cl-name">Rejected</div><div class="cl-pct" style="color:#f59e0b">9%</div><div class="cl-cnt">60</div></div>
+              <div class="cl-row"><div class="cl-dot" style="background:#facc15"></div><div class="cl-name">Expired</div><div class="cl-pct" style="color:#ca8a04">6%</div><div class="cl-cnt">40</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- TPP Wise -->
+        <div class="card">
+          <div class="card-hd"><div><div class="card-title">TPP Wise Consent Requests</div><div class="card-sub">Distribution by client platform</div></div></div>
+          <div class="card-bd">
+            <div class="tpp-leg">
+              <div class="tl-item"><div class="tl-dot" style="background:#5b5bd6"></div>Authorized</div>
+              <div class="tl-item"><div class="tl-dot" style="background:#ef4444"></div>Revoked</div>
+              <div class="tl-item"><div class="tl-dot" style="background:#f59e0b"></div>Rejected</div>
+            </div>
+            <div class="tpp-axis">
+              <span class="taxis-lbl">0</span><span class="taxis-lbl">100</span><span class="taxis-lbl">200</span><span class="taxis-lbl">300</span><span class="taxis-lbl">400</span>
+            </div>
+            <div class="tpp-rows" id="tppRows"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="g3">
+        <!-- Quote Traffic -->
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">Quote Traffic</div><div class="card-sub">Monthly Generation vs Acceptance trends</div></div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:#5b5bd6"><span style="width:12px;height:2.5px;background:#5b5bd6;border-radius:99px;display:block"></span>GEN</span>
+              <span style="display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;color:#22c55e"><span style="width:12px;height:2.5px;background:#22c55e;border-radius:99px;display:block"></span>ACC</span>
+            </div>
+          </div>
+          <div class="card-bd" style="padding-bottom:10px"><div style="height:190px"><canvas id="quoteTrafficChart"></canvas></div></div>
+        </div>
+        <!-- Quote Status -->
+        <div class="card">
+          <div class="card-hd"><div><div class="card-title">Quote Status</div><div class="card-sub">Distribution of quotes across states</div></div></div>
+          <div class="bubble-row">
+            <div class="bubble" style="width:100px;height:100px;background:radial-gradient(circle at 35% 35%,rgba(6,182,212,.5),rgba(6,182,212,.1));border:1.5px solid rgba(6,182,212,.3)">
+              <div style="font-size:1.1rem;font-weight:800;color:#0e7490">286</div>
+            </div>
+            <div class="bubble" style="width:80px;height:80px;background:radial-gradient(circle at 35% 35%,rgba(148,163,184,.5),rgba(148,163,184,.1));border:1.5px solid rgba(148,163,184,.3)">
+              <div style="font-size:.95rem;font-weight:800;color:#475569">139</div>
+            </div>
+            <div class="bubble" style="width:62px;height:62px;background:radial-gradient(circle at 35% 35%,rgba(34,197,94,.5),rgba(34,197,94,.1));border:1.5px solid rgba(34,197,94,.3)">
+              <div style="font-size:.85rem;font-weight:800;color:#15803d">75</div>
+            </div>
+          </div>
+          <div class="bubble-leg">
+            <div class="bl"><div class="bl-dot" style="background:#06b6d4"></div>PENDING <span class="bl-n" style="margin-left:4px">286</span></div>
+            <div class="bl"><div class="bl-dot" style="background:#94a3b8"></div>AVAILABLE <span class="bl-n" style="margin-left:4px">139</span></div>
+            <div class="bl"><div class="bl-dot" style="background:#22c55e"></div>EXPIRED <span class="bl-n" style="margin-left:4px">75</span></div>
+          </div>
+        </div>
+        <!-- Quote LOB (3D SVG) -->
+        <div class="card">
+          <div class="card-hd"><div><div class="card-title">Quote LOB</div><div class="card-sub">Volume breakdown by Business Line</div></div></div>
+          <div style="padding:10px 16px 14px;display:flex;align-items:flex-end;justify-content:center;min-height:180px">
+            <svg id="lobSvg" overflow="visible"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="glob">
+        <!-- LOB Distribution -->
+        <div class="card">
+          <div class="card-hd"><div><div class="card-title">LOB Distribution</div><div class="card-sub">Portfolio weight by Line of Business</div></div></div>
+          <div class="lob-list">
+            <div><div class="lob-hd"><div class="lob-left"><div class="lob-dot" style="background:#5b5bd6"></div><div class="lob-name" style="color:#5b5bd6">MOTOR</div><div class="lob-pol">&nbsp;(3,133 policies)</div></div><div class="lob-pct" style="color:#5b5bd6">65%</div></div><div class="lob-track"><div class="lob-fill" style="width:65%;background:linear-gradient(90deg,#5b5bd6,#818cf8)"></div></div></div>
+            <div><div class="lob-hd"><div class="lob-left"><div class="lob-dot" style="background:#22c55e"></div><div class="lob-name" style="color:#22c55e">TRAVEL</div><div class="lob-pol">&nbsp;(964 policies)</div></div><div class="lob-pct" style="color:#22c55e">20%</div></div><div class="lob-track"><div class="lob-fill" style="width:20%;background:linear-gradient(90deg,#22c55e,#86efac)"></div></div></div>
+            <div><div class="lob-hd"><div class="lob-left"><div class="lob-dot" style="background:#f59e0b"></div><div class="lob-name" style="color:#f59e0b">MEDICAL</div><div class="lob-pol">&nbsp;(482 policies)</div></div><div class="lob-pct" style="color:#f59e0b">10%</div></div><div class="lob-track"><div class="lob-fill" style="width:10%;background:linear-gradient(90deg,#f59e0b,#fcd34d)"></div></div></div>
+            <div><div class="lob-hd"><div class="lob-left"><div class="lob-dot" style="background:#1e2040"></div><div class="lob-name" style="color:#1e2040">HOME</div><div class="lob-pol">&nbsp;(241 policies)</div></div><div class="lob-pct" style="color:#374151">10%</div></div><div class="lob-track"><div class="lob-fill" style="width:10%;background:linear-gradient(90deg,#374151,#6b7280)"></div></div></div>
+          </div>
+          <div class="lob-footer">
+            <div><div class="lob-total-lbl">Total Policies</div><div class="lob-total-val">4,820</div></div>
+            <button class="summary-btn">SUMMARY 2026</button>
+          </div>
+        </div>
+        <!-- API Success -->
+        <div class="card api-card">
+          <div class="card-hd">
+            <div><div class="card-title">API Success Rate</div><div class="card-sub">Real-time healthy check · SLA 99.9%</div></div>
+            <div class="api-healthy"><span class="ldot" style="background:#4ade80"></span>HEALTHY</div>
+          </div>
+          <div style="padding:0 18px 0"><div id="apiGauge" style="height:200px"></div></div>
+          <div class="api-stats">
+            <div><div class="api-stat-val s">94.2%</div><div class="api-stat-lbl"><span class="dot dot-s"></span>Success</div></div>
+            <div><div class="api-stat-val f">5.8%</div><div class="api-stat-lbl"><span class="dot dot-f"></span>Failure</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    USER CREATION
+  ────────────────────────────────-->
+  <div class="page" id="page-user-creation">
+    <div class="page-inner">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">User Creation</div>
+          <div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Manage Platform Users and Permissions</div>
+        </div>
+        <button class="btn btn-navy"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Create User</button>
+      </div>
+
+      <!-- User Edit Form (shown when edit clicked) -->
+      <div class="user-edit-wrap" id="userEditForm" style="display:none">
+        <div class="user-edit-body">
+          <div class="uef-left">
+            <div class="uef-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/></svg>
+            </div>
+            <div class="uef-name" id="uefName">TEST</div>
+            <div class="uef-role" id="uefRole">USER</div>
+          </div>
+          <div class="uef-right">
+            <div class="uef-grid">
+              <div class="form-field"><label class="field-label">USERNAME <span>*</span></label><input class="field-input" value="usertestName" id="uefUsername"/></div>
+              <div class="form-field"><label class="field-label">FIRST NAME <span>*</span></label><input class="field-input" value="Test" id="uefFirst"/></div>
+              <div class="form-field"><label class="field-label">LAST NAME <span>*</span></label><input class="field-input" value="Name"/></div>
+              <div class="form-field"><label class="field-label">MOBILE NUMBER <span>*</span></label><input class="field-input" value="7894561210"/></div>
+              <div class="form-field"><label class="field-label">EMAIL <span>*</span></label><input class="field-input" value="username@gmail.com"/></div>
+              <div class="form-field"><label class="field-label">ROLE <span>*</span></label><select class="field-select"><option>User</option><option>Admin</option></select></div>
+              <div class="form-field" style="grid-column:1/-1">
+                <label class="field-label">ACTIVE <span>*</span></label>
+                <select class="field-select" style="width:50%"><option>Inactive</option><option>Active</option></select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="uef-actions">
+          <button class="btn btn-outline" onclick="document.getElementById('userEditForm').style.display='none'">Cancel</button>
+          <button class="btn btn-navy">Update User</button>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="tbar">
+          <div class="search-wrap" style="width:300px">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" placeholder="Search username, email, role…"/>
+          </div>
+          <div class="tbar-right">
+            <select class="sel"><option>All Status</option><option>Active</option><option>Inactive</option></select>
+            <span style="font-size:.78rem;color:var(--text3)">Items:</span>
+            <select class="sel" style="width:70px"><option>10</option><option>25</option><option>50</option></select>
+            <span class="tbar-info">1 – 10 of 10</span>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          </div>
+        </div>
+        <div class="twrap">
+          <table>
+            <thead><tr><th>USERNAME</th><th>ROLE</th><th>ACTIVE</th><th>FIRST NAME</th><th>LAST NAME</th><th>MOBILE</th><th>EMAIL</th><th>CREATED ON</th><th>ACTIONS</th></tr></thead>
+            <tbody id="userTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    CONSENT MANAGEMENT
+  ────────────────────────────────-->
+  <div class="page" id="page-consent-management">
+    <div class="page-inner">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">Consent Management</div>
+          <div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Manage and Monitor All Active and Historical Consents</div>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <!-- Tabs + toolbar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border)">
+          <div class="con-tabs" style="border:none">
+            <div class="con-tab active">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              CURRENT
+            </div>
+            <div class="con-tab">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              HISTORY
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 0">
+            <div class="search-wrap" style="width:240px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="search-input" placeholder="Search Consents…"/></div>
+            <select class="sel"><option>All Status</option><option>Authorized</option><option>Awaiting Auth</option><option>Revoked</option></select>
+            <span style="font-size:.78rem;color:var(--text3)">SHOW:</span>
+            <select class="sel" style="width:70px"><option>10</option></select>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          </div>
+        </div>
+        <div class="twrap">
+          <table>
+            <thead><tr><th>CONSENT ID</th><th>CUSTOMER NAME</th><th>TPP NAME</th><th>CREATED ON</th><th>EXPIRES ON</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody id="consentTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    QUOTATION MANAGEMENT
+  ────────────────────────────────-->
+  <div class="page" id="page-quotation-management">
+    <!-- Dark banner -->
+    <div class="dark-banner">
+      <div class="db-breadcrumb">
+        <span>ADMINISTRATIVE</span>
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>QUOTATION MANAGEMENT</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <div class="db-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+        <div style="font-size:1.2rem;font-weight:800;color:#fff">Detail View</div>
+      </div>
+      <div class="db-title-row">
+        <div class="db-left">
+          <div class="db-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="db-title">Quote Configuration</div>
+              <span class="eb-avail">AVAILABLE</span>
+            </div>
+            <div class="db-meta">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> CREATED: 24 FEB 2026
+              <span style="opacity:.3">•</span>
+              <svg viewBox="0 0 24 24"><path d="M1 6s4-2 11-2 11 2 11 2v7s-4 2-11 2-11-2-11-2z"/></svg> LOB: HOME
+            </div>
+          </div>
+        </div>
+        <div class="db-id-chip">
+          <div class="db-id-label">QUOTE IDENTIFIER</div>
+          <div class="db-id-val">9003XXXXXXXX2611<div class="db-id-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Info grid -->
+    <div class="quote-info-grid">
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>QUOTE ID</div><div class="qi-val">9003…2611<span class="qi-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span></div></div>
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>REFERENCE</div><div class="qi-val">CBUSE-HOME</div></div>
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>TPP NAME</div><div class="qi-val">ADNIC Insurance</div></div>
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>STATUS</div><div class="qi-val" style="color:var(--green)">Available</div></div>
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>CHANNEL</div><div class="qi-val">Mobile App</div></div>
+      <div class="qi-cell"><div class="qi-lbl"><svg viewBox="0 0 24 24"><polyline points="22 12 16 12 13 21 11 3 8 12 2 12"/></svg>LOB TYPE</div><div class="qi-val">HOME</div></div>
+    </div>
+    <!-- Body -->
+    <div class="quote-body" style="flex:1;overflow:hidden">
+      <div class="quote-parts">
+        <div class="qp-header"><div class="qp-title">QUOTE PARTS</div><div class="qp-sub">Select the JSON component to view</div></div>
+        <div class="qp-list">
+          <div class="qp-item active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>createQuoteJson</div>
+          <div class="qp-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>requestTransformerJson</div>
+          <div class="qp-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>responseTransformerJson</div>
+          <div class="qp-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>nebrasResponseJson</div>
+        </div>
+      </div>
+      <div class="quote-explorer">
+        <div class="qe-title-row">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="qe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div><div class="qe-title">Review the info of quote</div><div class="qe-sub">Structured Data Mapping Explorer</div></div>
+          </div>
+          <div class="qe-green-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        </div>
+        <div class="qe-cols"><div class="qe-col-hd">FIELD PROPERTY</div><div class="qe-col-hd">VALUE MAPPING</div></div>
+        <div class="qe-row"><div class="qe-field-name">CustomerId</div><div><span class="qe-val-tag string">string</span></div></div>
+        <div class="qe-row"><div class="qe-field-name">QuoteReference</div><div><span class="qe-val-tag ref">cbuae-home-2.1-02</span></div></div>
+        <div class="qe-row"><div class="qe-field-name">QuoteType</div><div><span class="qe-val-tag type">Renewal</span></div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>PolicyIssuanceRequest</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>Policy</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>PolicyHolder</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>PropertyDetails</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>BuildingCover</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>ContentsGoodsDetails</div><div class="qe-empty">{}</div></div>
+        <div class="qe-row"><div class="qe-field-name"><div class="expand-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>PersonalBelongings</div><div class="qe-empty">{}</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    API VERSIONING
+  ────────────────────────────────-->
+  <div class="page" id="page-api-versioning">
+    <!-- Dark banner -->
+    <div class="dark-banner">
+      <div class="db-breadcrumb"><span>ADMINISTRATIVE</span><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>API MANAGEMENT</span></div>
+      <div class="db-title-row">
+        <div class="db-left">
+          <div class="db-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">
+              <div class="db-title">API Versioning</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+              <div style="width:36px;height:36px;border-radius:9px;background:rgba(99,102,241,.3);border:1px solid rgba(99,102,241,.4);display:flex;align-items:center;justify-content:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="font-size:1rem;font-weight:700;color:#fff">System Versioning</div>
+                  <span class="eb-config">CONFIGURATION</span>
+                </div>
+                <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:1px">Manage and map API endpoints across system versions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-dark-ghost"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>CREATE ENDPOINT</button>
+      </div>
+    </div>
+    <!-- Filter bar -->
+    <div class="avform">
+      <div class="avf-cell"><div class="avf-lbl">LINE OF BUSINESS</div><select class="avf-sel"><option>MOTOR</option><option>HOME</option><option>TRAVEL</option></select></div>
+      <div class="avf-cell"><div class="avf-lbl">PROCESS FLOW</div><select class="avf-sel"><option>Insurance Data Sharing</option></select></div>
+      <div class="avf-cell"><div class="avf-lbl">DOC VERSION</div><div class="avf-active">v8 (Current) ▾</div></div>
+      <div class="avf-cell"><div class="avf-lbl">TARGET ENDPOINT</div><select class="avf-sel"><option>Select Endpoint</option></select></div>
+    </div>
+    <!-- Table filter row -->
+    <div class="av-filter-row">
+      <div class="av-filter-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Filter version mappings…"/></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="av-match">3 RESULTS MATCHED</span>
+        <div class="av-icons">
+          <div class="tbar-icon"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+          <div class="tbar-icon"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="tbar-icon"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div>
+          <div class="tbar-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          <div class="tbar-icon"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="page-inner" style="padding-top:0;flex:1;overflow-y:auto">
+      <div class="tcard">
+        <div class="twrap">
+          <table>
+            <thead><tr><th>API NAME</th><th>DOC VERSION</th><th>API VERSION</th><th>RELEASE DATE</th><th>DEPRECATION DATE</th><th>CONFIGURATION STATUS</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="av-path" onclick="showDataTransform(1)">/motor-insurance-policies/{InsurancePolicyId}</div><div class="av-path-sub">MOTOR / Insurance Data Sharing</div></td>
+                <td>v8</td><td>v2.0</td><td>24/02/2026</td><td>–</td>
+                <td><span class="cfg-inprogress">In Progress</span></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><span class="sdot migration"></span><span style="font-size:.8rem;font-weight:700;color:var(--amber)">IN MIGRATION</span></div></td>
+                <td><div class="av-actions"><button class="av-btn edit" onclick="showDataTransform(1)"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>EDIT</button><span class="av-sep">|</span><button class="av-btn del"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>DELETE</button><span class="av-sep">|</span><button class="av-btn go"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>GO LIVE</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="av-path" onclick="showDataTransform(2)">/motor-insurance-policies/{InsurancePolicyId}</div><div class="av-path-sub">MOTOR / Insurance Data Sharing</div></td>
+                <td>v8</td><td>v1.0</td><td>20/02/2026</td><td>–</td>
+                <td><span class="cfg-configured">Configured</span></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><span class="sdot live"></span><span style="font-size:.8rem;font-weight:700;color:var(--green)">LIVE</span></div></td>
+                <td><div class="av-actions"><button class="av-btn view"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>VIEW</button><span class="av-sep">|</span><button class="av-btn create"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>CREATE VERSION</button><span class="av-sep">|</span><button class="av-btn dep" style="color:var(--red)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>DEPRECATE</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="av-path" onclick="showDataTransform(3)">/motor-insurance-policies</div><div class="av-path-sub">MOTOR / Insurance Data Sharing</div></td>
+                <td>v8</td><td>v1.0</td><td>31/02/2026</td><td>–</td>
+                <td><span class="cfg-yettoconf">Yet to Configure</span></td>
+                <td><div style="display:flex;align-items:center;gap:6px"><span class="sdot migration"></span><span style="font-size:.8rem;font-weight:700;color:var(--amber)">IN MIGRATION</span></div></td>
+                <td><div class="av-actions"><button class="av-btn edit" onclick="showDataTransform(3)"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>EDIT</button><span class="av-sep">|</span><button class="av-btn del"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>DELETE</button><span class="av-sep">|</span><button class="av-btn go"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>GO LIVE</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    DATA TRANSFORMATION (sub-page of API Versioning)
+  ────────────────────────────────-->
+  <div class="page" id="page-data-transform" style="overflow:hidden">
+    <!-- Dark banner -->
+    <div class="dark-banner">
+      <div class="db-breadcrumb"><span>API VERSIONING</span><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>DATA TRANSFORMATION</span></div>
+      <div class="db-title-row">
+        <div class="db-left">
+          <div class="db-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="db-title">Data Transformation</div>
+              <span class="eb-editmode">EDIT MODE</span>
+            </div>
+            <div class="db-meta">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> MOTOR / INSURANCE DATA SHARING
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              <span style="color:rgba(255,255,255,.7)">/motor-insurance-policies/{insurancepolicyid}</span>
+              <span style="opacity:.3">•</span>
+              <div class="eb-v8"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>V8</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-dark-ghost"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>CREATE ENDPOINT</button>
+      </div>
+    </div>
+    <!-- Wizard tabs -->
+    <div class="wiz-tabs" id="wizTabs">
+      <div class="wiz-tab active" data-tab="0" onclick="setWizTab(0)"><span class="wnum">1</span><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>OBJECT CONFIGURATION</div>
+      <div class="wiz-tab" data-tab="1" onclick="setWizTab(1)"><span class="wnum">2</span><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>API CONFIGURATION</div>
+      <div class="wiz-tab" data-tab="2" onclick="setWizTab(2)"><span class="wnum">3</span><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>DATA MAPPING</div>
+      <div class="wiz-tab" data-tab="3" onclick="setWizTab(3)"><span class="wnum">4</span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>API FIELD MAPPING</div>
+    </div>
+    <!-- Filter row -->
+    <div class="wiz-filters">
+      <div class="wf-item"><div class="wf-lbl">LINE OF BUSINESS</div><div class="wf-val">MOTOR<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+      <div class="wf-item"><div class="wf-lbl">PROCESS FLOW</div><div class="wf-val">Insurance Data Sharing<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+      <div class="wf-item"><div class="wf-lbl">DOC VERSION</div><div class="wf-val">v8 (Current)<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+      <div class="wf-item"><div class="wf-lbl">TARGET ENDPOINT</div><div class="wf-val">/motor-insurance-policies/{InsurancePolicyId}<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+    </div>
+    <!-- Tab content -->
+    <div style="flex:1;overflow-y:auto;background:var(--bg)">
+      <!-- Tab 0: Object Configuration -->
+      <div id="wiz-tab-0" style="padding:16px 20px">
+        <div class="tcard">
+          <div class="schema-hd">
+            <div class="schema-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M7 7h3v3H7z"/><path d="M14 7h3v3h-3z"/><path d="M7 14h3v3H7z"/></svg>
+              SCHEMA OBJECTS <span class="schema-count">6</span>
+            </div>
+            <div class="schema-actions">
+              <button class="btn btn-indigo btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>ADD OBJECT</button>
+              <button class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>SAVE</button>
+            </div>
+          </div>
+          <div class="schema-list" id="schemaList"></div>
+        </div>
+      </div>
+      <!-- Tab 1: API Configuration -->
+      <div id="wiz-tab-1" style="display:none;padding:16px 20px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:480px">
+          <div class="tcard" style="display:flex;flex-direction:column">
+            <div class="json-upload">
+              <div class="upload-icon"><svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></div>
+              <div class="upload-title">Drop your JSON here</div>
+              <div class="upload-ext">JSON · TXT</div>
+              <button class="browse-btn">BROWSE FILES</button>
+            </div>
+          </div>
+          <div class="json-preview">
+            <div class="jp-header">
+              <div class="jp-title"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h3v3H7z"/></svg>JSON CONTENT PREVIEW</div>
+              <div class="jp-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>COPY</div>
+            </div>
+            <div class="jp-body" id="jpBody"></div>
+            <div class="jp-footer">
+              <span class="jp-foot-tag">JSON</span>
+              <span class="jp-foot-lines">27 lines</span>
+              <span class="jp-foot-enc">UTF-8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tab 2: Data Mapping -->
+      <div id="wiz-tab-2" style="display:none;height:480px">
+        <div class="dmap-container" style="height:100%">
+          <div class="dmap-left">
+            <div class="dmap-list-hd">
+              <span style="font-size:.8rem;font-weight:700">ENTITY NAMES</span>
+              <span class="schema-count">27</span>
+            </div>
+            <div style="padding:8px 10px;border-bottom:1px solid var(--border)">
+              <div style="display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:6px 12px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input style="border:none;background:transparent;font-family:var(--font);font-size:.8rem;outline:none;flex:1;color:var(--text)" placeholder="Filter entities…"/>
+              </div>
+            </div>
+            <div style="flex:1;overflow-y:auto" id="dmapEntityList"></div>
+          </div>
+          <div class="dmap-right">
+            <div class="dmap-content-hd">
+              <div class="dmap-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                ITEMTYPE <span class="dmap-cnt">5 rows</span>
+              </div>
+              <div style="display:flex;gap:8px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)">
+                <span>#</span><span>OPEN FINANCE STANDARD</span>
+              </div>
+            </div>
+            <div class="dmap-col-hd"><span>#</span><span>OPEN FINANCE STANDARD</span><span>REFERENCE MAPPING DATA</span></div>
+            <div id="dmapRows"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Tab 3: API Field Mapping -->
+      <div id="wiz-tab-3" style="display:none;height:520px">
+        <div style="display:flex;height:100%">
+          <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+            <div class="fmap-col-header" style="background:var(--white)">
+              <div style="display:flex;align-items:center;gap:8px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span style="color:var(--text);font-size:.8rem;font-weight:700">FIELD MAPPINGS</span>
+                <span class="badge bd-green" style="font-size:.62rem">1 mapped</span>
+                <span class="badge bd-amber" style="font-size:.62rem">7 pending</span>
+              </div>
+              <div>
+                <div class="search-wrap" style="width:200px;padding:5px 12px">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input class="search-input" style="width:150px" placeholder="Search fields…"/>
+                </div>
+              </div>
+            </div>
+            <div style="flex:1;overflow-y:auto" id="fmapRows"></div>
+            <div class="fmap-progress">
+              <div class="fmap-pct">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                13% COMPLETE
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>TEST</button>
+                <button class="btn btn-navy btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>SAVE MAPPINGS</button>
+              </div>
+            </div>
+          </div>
+          <!-- LFI Fields -->
+          <div class="lfi-panel">
+            <div class="lfi-header">LFI FIELDS <span class="lfi-count">44</span></div>
+            <div style="padding:8px 10px;border-bottom:1px solid var(--border)">
+              <div style="display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:6px 12px">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input style="border:none;background:transparent;font-family:var(--font);font-size:.78rem;outline:none;flex:1;color:var(--text)" placeholder="Search LFI fields…"/>
+              </div>
+            </div>
+            <div style="flex:1;overflow-y:auto">
+              <div class="lfi-section">
+                <div class="lfi-section-hd"><span>POLICY</span><span style="font-size:.7rem;color:var(--indigo)">8</span></div>
+                <div class="lfi-item">LOB</div>
+                <div class="lfi-item active">PolicyKey</div>
+                <div class="lfi-item">PolicyNumber</div>
+                <div class="lfi-item">RenewalNo</div>
+                <div class="lfi-item">CustomerKey</div>
+              </div>
+              <div class="lfi-section">
+                <div class="lfi-section-hd"><span>CUSTOMER</span><span style="font-size:.7rem;color:var(--indigo)">13</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+              </div>
+              <div class="lfi-section">
+                <div class="lfi-section-hd"><span>CLAIM</span><span style="font-size:.7rem;color:var(--indigo)">11</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+              </div>
+              <div class="lfi-section">
+                <div class="lfi-section-hd"><span>HOME</span><span style="font-size:.7rem;color:var(--indigo)">11</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+              </div>
+              <div class="lfi-section">
+                <div class="lfi-section-hd"><span>ENDORSEMENT</span><span style="font-size:.7rem;color:var(--indigo)">8</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    API MONITORING
+  ────────────────────────────────-->
+  <div class="page" id="page-api-monitoring">
+    <div class="page-inner">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">API Monitoring</div>
+          <div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Real-time API Health &amp; Performance</div>
+        </div>
+        <div class="live"><span class="ldot"></span>LIVE MONITORING</div>
+      </div>
+      <div class="am-metrics">
+        <div class="am-card"><div class="am-lbl">Uptime (30d)</div><div class="am-val" style="color:var(--green)">99.8%</div><div class="am-trend am-up">↑ 0.02% vs last month</div></div>
+        <div class="am-card"><div class="am-lbl">Avg Response</div><div class="am-val">142ms</div><div class="am-trend am-up">↓ 18ms improvement</div></div>
+        <div class="am-card"><div class="am-lbl">Total Requests</div><div class="am-val">1.24M</div><div class="am-trend am-up">↑ 8.3% this month</div></div>
+        <div class="am-card"><div class="am-lbl">Error Rate</div><div class="am-val" style="color:var(--red)">5.8%</div><div class="am-trend am-dn">↑ 1.2% vs last month</div></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-hd"><div><div class="card-title">Request Volume</div><div class="card-sub">Hourly API calls — last 24 hours</div></div></div>
+        <div class="card-bd" style="padding-bottom:10px"><div style="height:160px"><canvas id="apiVolChart"></canvas></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tbar"><div style="font-size:.86rem;font-weight:700">Request Log</div><div style="font-size:.76rem;color:var(--text3)">Recent API activity</div></div>
+        <div style="padding:12px 16px" id="amLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    REPORTS
+  ────────────────────────────────-->
+  <div class="page" id="page-reports">
+    <div class="page-inner">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
+        <div><div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">Reports</div><div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Business Intelligence &amp; Analytics</div></div>
+        <button class="btn btn-navy"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Schedule Report</button>
+      </div>
+      <div class="rpt-grid" id="rptGrid"></div>
+      <div class="card">
+        <div class="card-hd"><div><div class="card-title">12-Month Trend Analysis</div><div class="card-sub">Consents vs Quotes monthly overview</div></div></div>
+        <div class="card-bd" style="padding-bottom:10px"><div style="height:200px"><canvas id="trendChart"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    AUDIT LOGS
+  ────────────────────────────────-->
+  <div class="page" id="page-audit-logs">
+    <div class="page-inner">
+      <div style="margin-bottom:4px">
+        <div style="font-size:1.75rem;font-weight:800;letter-spacing:-.5px">Audit Logs</div>
+        <div style="font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-top:4px">Track All System Activities and API Transactions</div>
+      </div>
+      <div class="tcard" style="margin-top:16px">
+        <div class="tbar">
+          <div class="search-wrap" style="width:320px">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="search-input" placeholder="Search timestamp, service, action…"/>
+          </div>
+          <div class="tbar-right">
+            <select class="sel"><option>All Status</option><option>200</option><option>201</option><option>400</option><option>500</option></select>
+            <span style="font-size:.78rem;color:var(--text3)">Show:</span>
+            <select class="sel" style="width:70px"><option>10</option></select>
+            <span class="tbar-info">1 – 10 of 10</span>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+            <div class="tbar-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+          </div>
+        </div>
+        <div class="twrap">
+          <table>
+            <thead><tr><th>TIMESTAMP</th><th>SERVICE</th><th>ACTION</th><th>METHOD</th><th>GROUP NAME</th><th>STATUS</th><th>DURATION (MS)</th><th>ACTIONS</th></tr></thead>
+            <tbody id="auditTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--────────────────────────────────
+    AUDIT LOG DETAIL
+  ────────────────────────────────-->
+  <div class="page" id="page-audit-detail">
+    <div class="dark-banner">
+      <div class="db-breadcrumb"><span>ADMINISTRATIVE</span><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>AUDIT LOGS</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="db-back" onclick="nav('audit-logs')"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+        <div style="font-size:1.1rem;font-weight:800;color:#fff">Detail View</div>
+        <div style="margin-left:auto"><button class="db-export-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>EXPORT LOG</button></div>
+      </div>
+      <div class="db-title-row">
+        <div class="db-left">
+          <div class="db-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="db-title">Audit Log Record</div>
+              <span style="background:#22c55e;color:#fff;font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:99px">SUCCESS</span>
+            </div>
+            <div class="db-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>FEB 19, 2026, 10:26 AM &nbsp;•&nbsp; <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> POST V2.0</div>
+          </div>
+        </div>
+        <div class="db-id-chip">
+          <div class="db-id-label">TRACE IDENTIFIER</div>
+          <div class="db-id-val" style="font-size:.82rem">a615d49f…99c1<div class="db-id-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Detail cards -->
+    <div class="alog-detail-grid">
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>SERVICE NAME</div><div class="ald-val">Adnic service</div></div>
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/></svg>METHOD</div><div class="ald-val">POST</div></div>
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>ENDPOINT PATH</div><div class="ald-val">/api/v2.0/quotes</div></div>
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>DURATION</div><div class="ald-val">3350 ms</div></div>
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>USER</div><div class="ald-val">–</div></div>
+      <div class="ald-cell"><div class="ald-lbl"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>STATUS</div><div class="ald-val" style="color:var(--green)">200 OK</div></div>
+    </div>
+    <div class="alog-panels">
+      <!-- Query Params -->
+      <div class="alp">
+        <div class="alp-hd"><div class="alp-title">Query Params</div></div>
+        <div class="alp-empty">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span style="font-size:.82rem">No data</span>
+        </div>
+      </div>
+      <!-- Request Body -->
+      <div class="alp">
+        <div class="alp-hd"><div class="alp-title">Request Body</div><div class="alp-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</div></div>
+        <div class="alp-code">
+          <div class="alp-code-inner"><span style="color:rgba(255,255,255,.2)">1 </span>{<br><span style="color:rgba(255,255,255,.2)">2 </span>&nbsp;&nbsp;<span style="color:#79d5f7">"data"</span>: {<br><span style="color:rgba(255,255,255,.2)">3 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"CustomerId"</span>: <span style="color:#a8ff78">"98274102"</span>,<br><span style="color:rgba(255,255,255,.2)">4 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"QuoteReference"</span>: <span style="color:#a8ff78">"cbuae-home-2.1-02"</span>,<br><span style="color:rgba(255,255,255,.2)">5 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"QuoteType"</span>: <span style="color:#a8ff78">"New"</span>,<br><span style="color:rgba(255,255,255,.2)">6 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"PolicyIssuanceRequest"</span>: {<br><span style="color:rgba(255,255,255,.2)">7 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"CustomerVerification"</span>: <span style="color:#ff9f9f">true</span>,<br><span style="color:rgba(255,255,255,.2)">8 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Payment"</span>: <span style="color:#ff9f9f">true</span>,<br><span style="color:rgba(255,255,255,.2)">9 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"PolicyDocuments"</span>: <span style="color:#ff9f9f">true</span><br><span style="color:rgba(255,255,255,.2)">10</span>&nbsp;&nbsp;&nbsp;&nbsp;},<br><span style="color:rgba(255,255,255,.2)">11</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Policy"</span>: {<br><span style="color:rgba(255,255,255,.2)">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"TypeOfCover"</span>: <span style="color:#a8ff78">"BuildingsOnly"</span>,<br><span style="color:rgba(255,255,255,.2)">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"PolicyStartDate"</span>: <span style="color:#a8ff78">"2026-11-20"</span><br><span style="color:rgba(255,255,255,.2)">14</span>&nbsp;&nbsp;&nbsp;&nbsp;}<br><span style="color:rgba(255,255,255,.2)">15</span>&nbsp;&nbsp;}<br>}</div>
+        </div>
+      </div>
+      <!-- Response Body -->
+      <div class="alp">
+        <div class="alp-hd">
+          <div class="alp-title">Response Body</div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="s201">201 CREATED</span><div class="alp-copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</div></div>
+        </div>
+        <div class="alp-code">
+          <div class="alp-code-inner"><span style="color:rgba(255,255,255,.2)">1 </span>{<br><span style="color:rgba(255,255,255,.2)">2 </span>&nbsp;&nbsp;<span style="color:#79d5f7">"status"</span>: <span style="color:#a8ff78">"CREATED"</span>,<br><span style="color:rgba(255,255,255,.2)">3 </span>&nbsp;&nbsp;<span style="color:#79d5f7">"statusCode"</span>: <span style="color:#ff9f9f">201</span>,<br><span style="color:rgba(255,255,255,.2)">4 </span>&nbsp;&nbsp;<span style="color:#79d5f7">"data"</span>: {<br><span style="color:rgba(255,255,255,.2)">5 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Premium"</span>: {<br><span style="color:rgba(255,255,255,.2)">6 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Status"</span>: <span style="color:#a8ff78">"Initial"</span>,<br><span style="color:rgba(255,255,255,.2)">7 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"TotalPremiumAmount"</span>: {<br><span style="color:rgba(255,255,255,.2)">8 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Amount"</span>: <span style="color:#ff9f9f">1800</span>,<br><span style="color:rgba(255,255,255,.2)">9 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Currency"</span>: <span style="color:#a8ff78">"AED"</span><br><span style="color:rgba(255,255,255,.2)">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br><span style="color:rgba(255,255,255,.2)">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"PaymentFrequency"</span>: <span style="color:#a8ff78">"OneTime"</span>,<br><span style="color:rgba(255,255,255,.2)">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"VATAmount"</span>: {<br><span style="color:rgba(255,255,255,.2)">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Amount"</span>: <span style="color:#ff9f9f">90</span>,<br><span style="color:rgba(255,255,255,.2)">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#79d5f7">"Currency"</span>: <span style="color:#a8ff78">"AED"</span><br><span style="color:rgba(255,255,255,.2)">15</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br><span style="color:rgba(255,255,255,.2)">16</span>&nbsp;&nbsp;&nbsp;&nbsp;}<br><span style="color:rgba(255,255,255,.2)">17</span>&nbsp;&nbsp;}<br>}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/*────────────────────────────────────────
+  ROUTING
+────────────────────────────────────────*/
+function nav(page){
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const ni=document.querySelector(`.ni[data-page="${page}"]`);
+  if(ni) ni.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(pg) pg.classList.add('active');
+}
+document.querySelectorAll('.ni[data-page]').forEach(item=>{
+  item.addEventListener('click',()=>nav(item.dataset.page));
+});
+document.getElementById('ctoggle').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('collapsed');
+});
+document.querySelectorAll('.con-tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    t.closest('.con-tabs').querySelectorAll('.con-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+
+function showDataTransform(row){
+  nav('data-transform');
+  // update wizard tab 0 to be active
+  setWizTab(0);
+}
+
+/*────────────────────────────────────────
+  WIZARD TABS
+────────────────────────────────────────*/
+function setWizTab(idx){
+  document.querySelectorAll('.wiz-tab').forEach((t,i)=>{
+    t.classList.remove('active','done');
+    if(i===idx) t.classList.add('active');
+    else if(i<idx) t.classList.add('done');
+  });
+  [0,1,2,3].forEach(i=>{
+    const el=document.getElementById('wiz-tab-'+i);
+    if(el) el.style.display=i===idx?'block':'none';
+    if(el && i===3) el.style.display=i===idx?'flex':'none';
+    if(el && i===2) el.style.display=i===idx?'block':'none';
+  });
+}
+
+/*────────────────────────────────────────
+  CHARTS
+────────────────────────────────────────*/
+// Consent radial
+new ApexCharts(document.getElementById('consentRadial'),{
+  series:[50,17,11,7,9,6],
+  chart:{type:'radialBar',height:240,background:'transparent',fontFamily:"'Plus Jakarta Sans',sans-serif",toolbar:{show:false}},
+  colors:['#5b5bd6','#ef4444','#94a3b8','#06b6d4','#f59e0b','#facc15'],
+  plotOptions:{radialBar:{startAngle:-90,endAngle:270,hollow:{size:'35%',background:'transparent',margin:0},track:{background:'#f1f5f9',strokeWidth:'100%',margin:5},dataLabels:{show:false}}},
+  stroke:{lineCap:'round'},fill:{type:'solid'},legend:{show:false},
+  tooltip:{y:{formatter:v=>v+'% of total consents'}},
+}).render();
+
+// API Gauge
+new ApexCharts(document.getElementById('apiGauge'),{
+  series:[88.7],
+  chart:{type:'radialBar',height:200,background:'transparent',fontFamily:"'Plus Jakarta Sans',sans-serif",toolbar:{show:false}},
+  plotOptions:{radialBar:{startAngle:-140,endAngle:140,hollow:{size:'62%',background:'transparent'},track:{background:'rgba(255,255,255,.07)',strokeWidth:'100%'},dataLabels:{name:{show:true,offsetY:22,color:'rgba(255,255,255,.4)',fontSize:'10px',fontWeight:'700',letterSpacing:'2px'},value:{show:true,offsetY:-6,color:'#fff',fontSize:'2rem',fontWeight:'800',formatter:v=>v+'%'}}}},
+  stroke:{lineCap:'round'},
+  colors:['#22c55e'],
+  fill:{type:'gradient',gradient:{colorStops:[{offset:0,color:'#6366f1',opacity:1},{offset:60,color:'#22c55e',opacity:1},{offset:100,color:'#22c55e',opacity:1}]}},
+  labels:['SUCCESS RATE'],
+  theme:{mode:'dark'},
+}).render();
+
+// Quote Traffic
+(()=>{
+  const ctx=document.getElementById('quoteTrafficChart').getContext('2d');
+  const g1=ctx.createLinearGradient(0,0,0,190);g1.addColorStop(0,'rgba(91,91,214,.18)');g1.addColorStop(1,'rgba(91,91,214,0)');
+  const g2=ctx.createLinearGradient(0,0,0,190);g2.addColorStop(0,'rgba(34,197,94,.15)');g2.addColorStop(1,'rgba(34,197,94,0)');
+  new Chart(ctx,{type:'line',data:{labels:['J','F','M','A','M','J','J','A','S','O','N','D'],datasets:[
+    {label:'GEN',data:[0,480,0,0,0,0,0,0,0,0,0,0],borderColor:'#5b5bd6',backgroundColor:g1,borderWidth:2,pointBackgroundColor:'#5b5bd6',pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:4,tension:0,fill:true},
+    {label:'ACC',data:[0,390,0,0,0,0,0,0,0,0,0,0],borderColor:'#22c55e',backgroundColor:g2,borderWidth:2,pointBackgroundColor:'#22c55e',pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:4,tension:0,fill:true}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},color:'#94a3b8'}},y:{grid:{color:'rgba(0,0,0,.04)'},border:{display:false},ticks:{font:{size:11},color:'#94a3b8'}}}}});
+})();
+
+// Quote LOB 3D bars (SVG)
+(()=>{
+  const svg=document.getElementById('lobSvg');
+  const data=[
+    {label:'Health',val:185,front:'#0891b2',top:'#22d3ee',side:'#0e7490'},
+    {label:'Home',  val:96, front:'#94a3b8',top:'#cbd5e1',side:'#64748b'},
+    {label:'Motor', val:185,front:'#06b6d4',top:'#67e8f9',side:'#0e7490'},
+    {label:'Travel',val:73, front:'#8b5cf6',top:'#c4b5fd',side:'#6d28d9'},
+  ];
+  const maxVal=190,maxH=110,bW=40,depth=12,gap=20;
+  const W=data.length*(bW+depth+gap)+depth;
+  const H=maxH+depth+30;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  data.forEach((d,i)=>{
+    const h=Math.round((d.val/maxVal)*maxH);
+    const x=i*(bW+depth+gap);const y=maxH-h+depth;
+    const ns='http://www.w3.org/2000/svg';
+    const fr=document.createElementNS(ns,'rect');fr.setAttribute('x',x);fr.setAttribute('y',y);fr.setAttribute('width',bW);fr.setAttribute('height',h);fr.setAttribute('fill',d.front);fr.setAttribute('rx','2');svg.appendChild(fr);
+    const tp=document.createElementNS(ns,'polygon');tp.setAttribute('points',`${x},${y} ${x+bW},${y} ${x+bW+depth},${y-depth} ${x+depth},${y-depth}`);tp.setAttribute('fill',d.top);svg.appendChild(tp);
+    const rt=document.createElementNS(ns,'polygon');rt.setAttribute('points',`${x+bW},${y} ${x+bW+depth},${y-depth} ${x+bW+depth},${y-depth+h} ${x+bW},${y+h}`);rt.setAttribute('fill',d.side);svg.appendChild(rt);
+    const vt=document.createElementNS(ns,'text');vt.setAttribute('x',x+bW/2+depth/2);vt.setAttribute('y',y-depth-4);vt.setAttribute('text-anchor','middle');vt.setAttribute('font-family',"'Plus Jakarta Sans',sans-serif");vt.setAttribute('font-size','10');vt.setAttribute('fill',d.front);vt.setAttribute('font-weight','800');vt.textContent=d.val;svg.appendChild(vt);
+    const lt=document.createElementNS(ns,'text');lt.setAttribute('x',x+bW/2);lt.setAttribute('y',H-2);lt.setAttribute('text-anchor','middle');lt.setAttribute('font-family',"'Plus Jakarta Sans',sans-serif");lt.setAttribute('font-size','10');lt.setAttribute('fill','#94a3b8');lt.setAttribute('font-weight','600');lt.textContent=d.label;svg.appendChild(lt);
+  });
+})();
+
+// TPP Lollipop
+(()=>{
+  const tpps=[
+    {name:'TPP Client',sub:'Test',total:510,dot:'#22c55e',auth:360,rev:50,rej:40},
+    {name:'Open Finance',sub:'Corp',total:318,dot:'#8b5cf6',auth:210,rev:30,rej:28},
+    {name:'FinBridge API',sub:'',total:195,dot:'#06b6d4',auth:120,rev:22,rej:18},
+    {name:'DataShare Ltd',sub:'',total:87,dot:'#f59e0b',auth:40,rev:15,rej:12},
+  ];
+  const maxW=240,maxVal=400;
+  document.getElementById('tppRows').innerHTML=tpps.map(d=>`
+    <div class="trow">
+      <div class="tmeta">
+        <div class="tmname"><div class="tm-dot" style="background:${d.dot}"></div>${d.name}</div>
+        ${d.sub?`<div class="tmsub">${d.sub}</div>`:''}
+        <div class="tmtotal">total: ${d.total}</div>
+      </div>
+      <div class="tbars">
+        ${[{v:d.auth,c:'#5b5bd6'},{v:d.rev,c:'#ef4444'},{v:d.rej,c:'#f59e0b'}].map(b=>`
+          <div class="tlolli">
+            <div class="tline" style="width:${Math.round(b.v/maxVal*maxW)}px;background:${b.c}">
+              <div class="tcircle" style="background:${b.c}"></div>
+            </div>
+            <div class="tval" style="left:${Math.round(b.v/maxVal*maxW)+12}px;color:${b.c}">${b.v}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+})();
+
+// API Volume
+(()=>{
+  const ctx=document.getElementById('apiVolChart').getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,160);g.addColorStop(0,'rgba(91,91,214,.22)');g.addColorStop(1,'rgba(91,91,214,0)');
+  const hrs=Array.from({length:24},(_,i)=>`${String(i).padStart(2,'0')}:00`);
+  const vals=[1800,1500,1200,900,800,1100,1900,3200,4800,5500,5200,4900,5100,5300,5000,4700,4400,4100,3800,3500,3100,2700,2200,1900];
+  new Chart(ctx,{type:'line',data:{labels:hrs,datasets:[{data:vals,borderColor:'#5b5bd6',backgroundColor:g,borderWidth:2,pointRadius:0,tension:.4,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:10},color:'#94a3b8',maxRotation:0,maxTicksLimit:8}},y:{grid:{color:'rgba(0,0,0,.04)'},border:{display:false},ticks:{font:{size:10},color:'#94a3b8'}}}}});
+})();
+
+// Trend Chart
+(()=>{
+  const ctx=document.getElementById('trendChart').getContext('2d');
+  new Chart(ctx,{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[
+    {label:'Consents',data:[380,420,390,450,480,510,490,530,560,540,580,610],backgroundColor:'rgba(91,91,214,.75)',borderRadius:6,borderSkipped:false},
+    {label:'Quotes',data:[210,240,225,260,280,295,270,310,330,315,340,360],backgroundColor:'rgba(34,197,94,.6)',borderRadius:6,borderSkipped:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',align:'end',labels:{boxWidth:10,padding:14,font:{size:11}}}},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:11},color:'#94a3b8'}},y:{grid:{color:'rgba(0,0,0,.04)'},border:{display:false},ticks:{font:{size:11},color:'#94a3b8'}}}}});
+})();
+
+/*────────────────────────────────────────
+  DATA: USERS
+────────────────────────────────────────*/
+const users=[
+  {u:'usertestName',r:'User',a:'INACTIVE',fn:'Test',ln:'Name',m:'7894561210',e:'username@gmail.com',c:'2026-02-12'},
+  {u:'userNameFirst',r:'User',a:'ACTIVE',fn:'Test',ln:'Name',m:'7894561213',e:'userNameFirst@gmail.com',c:'2026-02-12'},
+  {u:'usertestNameFirst',r:'User',a:'ACTIVE',fn:'Test',ln:'Name',m:'7894561212',e:'username2@gmail.com',c:'2026-02-12'},
+  {u:'usertestName1',r:'User',a:'ACTIVE',fn:'Test',ln:'Name',m:'7894561211',e:'username1@gmail.com',c:'2026-02-12'},
+  {u:'testName',r:'Admin',a:'ACTIVE',fn:'Test',ln:'Name',m:'7894561230',e:'name@gmail.com',c:'2026-02-12'},
+  {u:'TestUser',r:'Admin',a:'ACTIVE',fn:'Test',ln:'User',m:'8899887766',e:'Testuser@ggmail.com',c:'2026-02-04'},
+  {u:'TestAdmin',r:'User',a:'ACTIVE',fn:'Test',ln:'Admin',m:'9988776655',e:'TestAdmin@ggmail.com',c:'2026-02-04'},
+  {u:'Jay',r:'Admin',a:'ACTIVE',fn:'Jayaramani',ln:'Ashokraj',m:'1234567890',e:'jayaraman.a@kgisl.com',c:'2025-11-04'},
+];
+document.getElementById('userTbody').innerHTML=users.map(u=>`<tr>
+  <td style="font-weight:700">${u.u}</td>
+  <td>${u.r}</td>
+  <td><span class="act-badge ${u.a==='ACTIVE'?'act-active':'act-inactive'}">${u.a}</span></td>
+  <td>${u.fn}</td><td>${u.ln}</td><td>${u.m}</td>
+  <td style="color:var(--text2)">${u.e}</td>
+  <td style="color:var(--text3);font-size:.78rem">${u.c}</td>
+  <td><div class="tact">
+    <button class="tact-btn edit" onclick="openUserEdit('${u.u}','${u.fn}','${u.r}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+    <button class="tact-btn del"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+  </div></td>
+</tr>`).join('');
+
+function openUserEdit(username,fname,role){
+  const f=document.getElementById('userEditForm');
+  f.style.display='block';
+  document.getElementById('uefName').textContent=fname.toUpperCase();
+  document.getElementById('uefRole').textContent=role.toUpperCase();
+  document.getElementById('uefUsername').value=username;
+  document.getElementById('uefFirst').value=fname;
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+window.openUserEdit=openUserEdit;
+
+/*────────────────────────────────────────
+  DATA: CONSENTS
+────────────────────────────────────────*/
+const consents=[
+  {id:'b127-8842-99…',name:'—',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'29 Dec 2026',s:'Awaiting Auth'},
+  {id:'7b64-1234-56…',name:'AZIZ ELGOUZOULI',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'29 Dec 2026',s:'Authorized'},
+  {id:'s99c-2231-44…',name:'—',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'28 Dec 2026',s:'Awaiting Auth'},
+  {id:'9fe8-9912-11…',name:'MAJED SAIF MAJED RAS…',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'28 Dec 2026',s:'Awaiting Auth'},
+  {id:'c16e-5512-33…',name:'Martino Giovanni Picotti',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'28 Dec 2026',s:'Authorized'},
+  {id:'6797-1241-11…',name:'Martino Giovanni Picotti',tpp:'TPP Client Test',cr:'18 Feb 2026',ex:'28 Dec 2026',s:'Authorized'},
+  {id:'3f12-8812-77…',name:'JOHN DOE',tpp:'TPP Client Test',cr:'17 Feb 2026',ex:'30 Nov 2026',s:'Revoked'},
+  {id:'8a44-1123-55…',name:'SARA ALI',tpp:'TPP Client Test',cr:'17 Feb 2026',ex:'15 Oct 2026',s:'Expired'},
+];
+const csMap={
+  'Authorized':'<span class="badge st-auth">Authorized</span>',
+  'Awaiting Auth':'<span class="badge st-await">Awaiting Auth</span>',
+  'Revoked':'<span class="badge st-revoked">Revoked</span>',
+  'Expired':'<span class="badge st-expired">Expired</span>',
+  'Suspended':'<span class="badge st-suspended">Suspended</span>',
+};
+document.getElementById('consentTbody').innerHTML=consents.map(c=>`<tr>
+  <td><a class="link-cell" onclick="nav('consent-detail')">${c.id}</a></td>
+  <td>${c.name}</td><td>${c.tpp}</td>
+  <td style="color:var(--text2)">${c.cr}</td>
+  <td style="color:var(--text2)">${c.ex}</td>
+  <td>${csMap[c.s]||c.s}</td>
+  <td><div class="tact">
+    <button class="tact-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.08-2.2"/></svg></button>
+    <button class="tact-btn view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div></td>
+</tr>`).join('');
+
+/*────────────────────────────────────────
+  DATA: AUDIT LOGS TABLE
+────────────────────────────────────────*/
+const auditRows=[
+  {ts:'Feb 19, 2026, 10:27:33 AM',svc:'Adnic service',act:'Quotation',m:'',grp:'Create Insurance Quote',s:'200',ms:18562},
+  {ts:'Feb 19, 2026, 10:27:33 AM',svc:'Ozone Service',act:'Quotation',m:'POST',grp:'Create Insurance Quote',s:'200',ms:18559},
+  {ts:'Feb 19, 2026, 10:27:32 AM',svc:'Adnic service',act:'External API',m:'POST',grp:'Home Quotation',s:'200',ms:1059},
+  {ts:'Feb 19, 2026, 10:26:55 AM',svc:'Adnic service',act:'Quotation',m:'',grp:'Create Insurance Quote',s:'200',ms:3350},
+  {ts:'Feb 19, 2026, 10:26:55 AM',svc:'Ozone Service',act:'Quotation',m:'POST',grp:'Create Insurance Quote',s:'200',ms:3332},
+  {ts:'Feb 19, 2026, 10:26:54 AM',svc:'Adnic service',act:'External API',m:'POST',grp:'Home Quotation',s:'200',ms:1580},
+  {ts:'Feb 19, 2026, 10:25:48 AM',svc:'Adnic service',act:'Quotation',m:'',grp:'Create Insurance Quote',s:'200',ms:2377},
+  {ts:'Feb 19, 2026, 10:25:48 AM',svc:'Ozone Service',act:'Quotation',m:'POST',grp:'Create Insurance Quote',s:'200',ms:2374},
+  {ts:'Feb 19, 2026, 10:25:47 AM',svc:'Adnic service',act:'External API',m:'POST',grp:'Home Quotation',s:'200',ms:1131},
+];
+const methodTag=m=>m?`<span class="badge bd-indigo" style="font-size:.7rem">${m}</span>`:'';
+document.getElementById('auditTbody').innerHTML=auditRows.map(r=>`<tr>
+  <td style="color:var(--text2);font-size:.8rem">${r.ts}</td>
+  <td style="font-weight:600">${r.svc}</td>
+  <td>${r.act}</td>
+  <td>${methodTag(r.m)}</td>
+  <td>${r.grp}</td>
+  <td><span class="s200">200</span></td>
+  <td style="font-weight:700">${r.ms}</td>
+  <td><button class="tact-btn view" onclick="nav('audit-detail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td>
+</tr>`).join('');
+
+/*────────────────────────────────────────
+  DATA: API MONITORING LOG
+────────────────────────────────────────*/
+const amLogs=[
+  {m:'GET',p:'/v3/consents',s:200,ms:'98ms',t:'14:22:01'},
+  {m:'POST',p:'/v3/quotes/generate',s:201,ms:'142ms',t:'14:21:55'},
+  {m:'GET',p:'/v3/tpp/list',s:200,ms:'76ms',t:'14:21:48'},
+  {m:'PUT',p:'/v3/consents/CNS-001',s:200,ms:'88ms',t:'14:21:40'},
+  {m:'POST',p:'/v3/auth/token',s:401,ms:'22ms',t:'14:21:30'},
+  {m:'GET',p:'/v3/users/profile',s:200,ms:'55ms',t:'14:21:18'},
+  {m:'DEL',p:'/v3/consents/CNS-099',s:204,ms:'110ms',t:'14:20:58'},
+  {m:'POST',p:'/v3/quotes/accept',s:500,ms:'2410ms',t:'14:20:40'},
+];
+const mCls={GET:'mget',POST:'mpost',PUT:'mput',DEL:'mdel'};
+const sCls=s=>s>=200&&s<300?'am-up':s>=400&&s<500?'am-dn am-dn':'am-dn';
+const sColor=s=>s>=200&&s<300?'var(--green)':s>=400&&s<500?'var(--amber)':'var(--red)';
+document.getElementById('amLog').innerHTML=amLogs.map(l=>`
+  <div class="am-log-row">
+    <span class="am-method ${mCls[l.m]||'mget'}">${l.m}</span>
+    <span class="am-path">${l.p}</span>
+    <span class="am-status" style="color:${sColor(l.s)}">${l.s}</span>
+    <span class="am-ms">${l.ms}</span>
+    <span class="am-time">${l.t}</span>
+  </div>`).join('');
+
+/*────────────────────────────────────────
+  DATA: SCHEMA OBJECTS
+────────────────────────────────────────*/
+const schemaItems=[
+  {n:'InsurancePolicyId',type:'STRING',open:true},
+  {n:'PolicyHolder',type:'OBJECT',open:false},
+  {n:'Identity',type:'ONEOF',open:false},
+  {n:'Product',type:'OBJECT',open:false},
+  {n:'Claims',type:'OBJECT',open:false},
+  {n:'Premium',type:'OBJECT',open:false},
+];
+document.getElementById('schemaList').innerHTML=schemaItems.map((s,i)=>`
+  <div>
+    <div class="sobj-row">
+      <div class="sobj-num" style="font-size:.68rem">${String(i+1).padStart(2,'0')}</div>
+      <div class="sobj-icons"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <div class="sobj-name">${s.n}</div>
+      <span class="sobj-type">${s.type}</span>
+      ${s.open?`<div class="sobj-collapse">COLLAPSE <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></div>`:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>`}
+    </div>
+    ${s.open?`
+    <div class="code-block" style="position:relative">
+      <div class="code-dots"><span class="code-dot" style="background:#ff5f56"></span><span class="code-dot" style="background:#ffbd2e"></span><span class="code-dot" style="background:#27c93f"></span></div>
+      <div class="code-edit-btn"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>EDIT</div>
+      <div class="code-content">
+{<br>
+&nbsp;&nbsp;<span class="code-k">"type"</span>: <span class="code-s">"string"</span>,<br>
+&nbsp;&nbsp;<span class="code-k">"minLength"</span>: <span class="code-n">1</span>,<br>
+&nbsp;&nbsp;<span class="code-k">"maxLength"</span>: <span class="code-n">128</span>,<br>
+&nbsp;&nbsp;<span class="code-k">"format"</span>: <span class="code-s">"uuid"</span>,<br>
+&nbsp;&nbsp;<span class="code-k">"description"</span>: <span class="code-s">"Unique identifier for a given insurance policy"</span><br>
+}
+      </div>
+    </div>`:''}
+  </div>`).join('');
+
+/*────────────────────────────────────────
+  DATA: JSON PREVIEW
+────────────────────────────────────────*/
+const jpLines=[
+  '{','  "type": "object",','  "required": [','    "data"','  ],','  "properties": {','    "data": {','      "type": "object",','      "required": [','        "InsurancePolicyId",','        "PolicyHolder",','        "Identity",','        "Product",','        "Claims",','        "Premium"','      ],','      "properties": {','        "InsurancePolicyId": {','          "type": "string"','        }','      }','    }','  }','}','',''];
+document.getElementById('jpBody').innerHTML=jpLines.map((l,i)=>`<div><span class="jp-line-num">${i+1}</span>${l.replace(/("[\w]+")/g,'<span style="color:#79d5f7">$1</span>').replace(/:\s*"([^"]+)"/g,': <span style="color:#a8ff78">"$1"</span>').replace(/:\s*(\d+)/g,': <span style="color:#ff9f9f">$1</span>')}</div>`).join('');
+
+/*────────────────────────────────────────
+  DATA: DATA MAPPING ENTITIES
+────────────────────────────────────────*/
+const entities=['ItemType','UsageByApplicant','Gender','PrimaryLanguage','Salutation','IssuingEmirate','PropertyCondition','TotalContentsValue','TotalPersonalBelongingsValue','PaymentStatus','CountrySubDivision','Status','PolicyPurchaseChannelType','Construction','ConstructionType','PaymentFrequency','ThirdPartyRecoveryStatus','RoofType','MaritalStatus','ExteriorWalls','FoundationType'];
+document.getElementById('dmapEntityList').innerHTML=entities.map((e,i)=>`
+  <div class="dmap-item ${e==='ItemType'?'active':''}" onclick="this.closest('.dmap-left').querySelectorAll('.dmap-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')">
+    <div class="sobj-num" style="background:${e==='ItemType'?'var(--indigo)':'var(--text3)'};font-size:.65rem">${String(i+1).padStart(2,'0')}</div>
+    ${e}
+    ${e==='ItemType'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>':''}
+  </div>`).join('');
+
+const dmapRowsData=['SportsEquipment','Jewellery','Art','Electronics','Watches'];
+document.getElementById('dmapRows').innerHTML=dmapRowsData.map((r,i)=>`
+  <div class="dmap-row">
+    <div><span class="dmap-cell-num">${String(i+1).padStart(2,'0')}</span><span class="dmap-cell-name">${r}</span></div>
+    <div><input class="dmap-input" placeholder="Enter mapping value…"/></div>
+    <div style="display:flex;justify-content:flex-end">
+      <label class="toggle-switch"><input type="checkbox"/><span class="toggle-track"></span></label>
+    </div>
+  </div>`).join('');
+
+/*────────────────────────────────────────
+  DATA: FIELD MAPPING ROWS
+────────────────────────────────────────*/
+const fmapData=[
+  {n:'InsurancePolicyId',sub:'OFS FIELD',mapped:'PolicyKey',mapSub:'LFI FIELD'},
+  {n:'PolicyHolder.Salutation',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.FirstName',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.MiddleName',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.LastName',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.Gender',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.DateOfBirth',sub:'OFS FIELD',mapped:null},
+  {n:'PolicyHolder.Occupation',sub:'OFS FIELD',mapped:null},
+];
+document.getElementById('fmapRows').innerHTML=fmapData.map((f,i)=>`
+  <div class="fmap-row">
+    <div>
+      <span class="fmap-num">${String(i+1).padStart(2,'0')}</span>
+      <span class="fmap-field-name">${f.n}</span><br>
+      <span style="padding-left:26px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)">${f.sub}</span>
+    </div>
+    <div class="fmap-arrow">
+      ${f.mapped?`<div style="height:2px;width:40px;background:linear-gradient(90deg,#5b5bd6,#22c55e);border-radius:99px"></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`:`<div style="height:1.5px;width:40px;border-top:1.5px dashed var(--border);"></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>`}
+    </div>
+    <div>
+      ${f.mapped?`<div class="fmap-drop filled filled-done"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><div class="fmap-field-name" style="color:var(--green)">${f.mapped}</div><div style="font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dk)">${f.mapSub}</div></div></div>`:`<div class="fmap-drop">+ DROP LFI FIELD</div>`}
+    </div>
+  </div>`).join('');
+
+/*────────────────────────────────────────
+  DATA: REPORTS
+────────────────────────────────────────*/
+const rpts=[
+  {title:'Consent Summary',desc:'Monthly consent activity by status and TPP.',ic:'var(--indigo)',bg:'rgba(91,91,214,.1)',date:'Today',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`},
+  {title:'Quote Analytics',desc:'Generation, acceptance rates and LOB performance.',ic:'var(--green)',bg:'var(--green-lt)',date:'Yesterday',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`},
+  {title:'LOB Performance',desc:'Portfolio analysis and premium distribution.',ic:'var(--amber)',bg:'var(--amber-lt)',date:'2 days ago',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="18" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="2" y="13" width="4" height="8"/></svg>`},
+  {title:'API Health Report',desc:'Uptime, success rates and SLA compliance.',ic:'var(--cyan)',bg:'var(--cyan-lt)',date:'1 hr ago',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`},
+  {title:'User Activity',desc:'Login patterns, sessions and access logs.',ic:'var(--purple)',bg:'var(--purple-lt)',date:'Today',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`},
+  {title:'Compliance Report',desc:'Regulatory status and audit findings.',ic:'var(--red)',bg:'var(--red-lt)',date:'3 days ago',svg:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`},
+];
+document.getElementById('rptGrid').innerHTML=rpts.map(r=>`
+  <div class="rpt-card">
+    <div class="rpt-icon" style="background:${r.bg};color:${r.ic}">${r.svg}</div>
+    <div class="rpt-title">${r.title}</div>
+    <div class="rpt-desc">${r.desc}</div>
+    <div class="rpt-foot">
+      <span class="rpt-date">Updated: ${r.date}</span>
+      <span class="rpt-arr"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </div>
+  </div>`).join('');
+
+// Expose nav globally
+window.nav=nav;
+window.showDataTransform=showDataTransform;
+window.setWizTab=setWizTab;
+</script>
+</body>
+</html>

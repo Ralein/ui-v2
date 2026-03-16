@@ -1,0 +1,35 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed">
+
+  <!-- Toggle Button -->
+  <button class="sidebar__toggle" (click)="toggleCollapse()" [title]="collapsed ? 'Expand' : 'Collapse'">
+    <span class="material-icons-outlined" [class.rotate-180]="collapsed">chevron_left</span>
+  </button>
+
+  <!-- Logo Area -->
+  <div class="sidebar__logo">
+    <div class="sidebar__logo-icon">
+      <img src="cropped-favicon.png" alt="n-sure" width="24" height="24">
+    </div>
+    <div class="sidebar__logo-text" [class.sidebar__logo-text--hidden]="collapsed">
+      <span class="sidebar__logo-name">n-sure</span>
+      <span class="sidebar__logo-tagline">OFI PLATFORM</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar__nav">
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.route"
+      routerLinkActive="sidebar__nav-item--active"
+      [routerLinkActiveOptions]="{ exact: !!item.exact }"
+      class="sidebar__nav-item"
+      [class.sidebar__nav-item--collapsed]="collapsed"
+      [title]="collapsed ? item.label : ''"
+    >
+      <span class="material-icons-outlined sidebar__nav-icon">{{ item.icon }}</span>
+      <span class="sidebar__nav-label" [class.sidebar__nav-label--hidden]="collapsed">{{ item.label }}</span>
+    </a>
+  </nav>
+
+</aside>

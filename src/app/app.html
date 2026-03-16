@@ -1,0 +1,24 @@
+<div class="app-container">
+  
+  <!-- Shell (Sidebar) -->
+  <ng-container *ngIf="!isLoginPage()">
+    <div class="app-sidebar-container" [style.width]="sidebarCollapsed ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'">
+      <app-sidebar (sidebarToggle)="onSidebarToggle($event)" [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+    </div>
+  </ng-container>
+
+  <div class="app-main-content">
+    <!-- Shell (Header) -->
+    <ng-container *ngIf="!isLoginPage()">
+      <div class="app-header-container">
+        <app-header [sidebarCollapsed]="sidebarCollapsed"></app-header>
+      </div>
+    </ng-container>
+
+    <!-- Router View Area -->
+    <div class="app-router-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

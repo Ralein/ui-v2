@@ -1,0 +1,51 @@
+<header class="app-header">
+
+  <!-- Left: Page Title placeholder -->
+  <div class="app-header__left">
+  </div>
+
+  <!-- Right Actions -->
+  <div class="app-header__right">
+
+    <!-- Fullscreen toggle -->
+    <button class="app-header__icon-btn" (click)="toggleFullscreen()" [attr.aria-label]="isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'">
+      <span class="material-icons-outlined">{{ isFullscreen ? 'fullscreen_exit' : 'fullscreen' }}</span>
+    </button>
+
+    <div class="app-header__divider"></div>
+
+    <!-- User Dropdown -->
+    <div class="app-header__user" (click)="toggleUserDropdown($event)">
+      <!-- Avatar -->
+      <div class="app-header__avatar">
+        <span class="app-header__avatar-initials">{{ getUserInitials() }}</span>
+        <span class="app-header__avatar-status"></span>
+      </div>
+
+      <!-- Name + role -->
+      <div class="app-header__user-info">
+        <span class="app-header__user-name">{{ userService.currentUser().firstName }} {{ userService.currentUser().lastName }}</span>
+        <span class="app-header__user-role">{{ userService.currentUser().role }}</span>
+      </div>
+
+      <span class="material-icons-outlined app-header__caret" [class.rotate-180]="userDropdownOpen">expand_more</span>
+
+      <!-- Dropdown Menu -->
+      <div class="app-header__dropdown" *ngIf="userDropdownOpen" (click)="$event.stopPropagation()">
+        <div class="app-header__dropdown-header">
+          <p class="app-header__dropdown-signed-in">Signed in as</p>
+          <p class="app-header__dropdown-email">{{ userService.currentUser().email }}</p>
+        </div>
+        <button class="app-header__dropdown-item" (click)="navigateToProfile()">
+          <span class="material-icons-outlined">manage_accounts</span>
+          Profile Settings
+        </button>
+        <button class="app-header__dropdown-item app-header__dropdown-item--danger">
+          <span class="material-icons-outlined">logout</span>
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+  </div>
+</header>
