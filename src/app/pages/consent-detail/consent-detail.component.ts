@@ -42,8 +42,6 @@ interface PolicyTab {
 
 @Component({
   selector: 'app-consent-detail',
-  standalone: true,
-  imports: [CommonModule, LucideAngularModule, RouterLink],
   template: `
     <div class="cd-root flex flex-col gap-0 animate-page-in">
 

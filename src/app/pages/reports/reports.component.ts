@@ -5,8 +5,6 @@ import { LucideAngularModule, Search, Calendar, RotateCcw, Send, FileSpreadsheet
 
 @Component({
   selector: 'app-reports',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="flex flex-col gap-6 animate-fade-in-up">
       <!-- Header Area -->

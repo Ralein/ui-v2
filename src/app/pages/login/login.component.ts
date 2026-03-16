@@ -5,8 +5,6 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
   template: `
     <div class="flex min-h-screen w-screen" style="font-family: 'Outfit', sans-serif;">
 

@@ -9,8 +9,6 @@ import {
 
 @Component({
     selector: 'app-field-mapping',
-    standalone: true,
-    imports: [CommonModule, FormsModule, LucideAngularModule],
     template: `
     <div class="grid grid-cols-12 gap-5 animate-in slide-in-from-bottom-4 fade-in duration-500">
 

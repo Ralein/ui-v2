@@ -16,8 +16,6 @@ interface User {
 
 @Component({
   selector: 'app-user-creation',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="flex flex-col gap-6 animate-fade-in-up">
       <!-- Header Area -->

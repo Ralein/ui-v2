@@ -11,8 +11,6 @@ import {
 
 @Component({
    selector: 'app-quote-details',
-   standalone: true,
-   imports: [CommonModule, LucideAngularModule, RouterLink],
    template: `
     <div class="flex flex-col gap-0 animate-page-in pb-8">
       

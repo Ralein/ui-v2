@@ -4,8 +4,6 @@ import { BaseChartComponent } from './base-chart.component';
 
 @Component({
     selector: 'app-quote-traffic-chart',
-    standalone: true,
-    imports: [CommonModule],
     template: `<canvas #canvas class="w-full h-full"></canvas>`,
     styles: [`:host { display: block; position: relative; width: 100%; height: 100%; }`]
 })

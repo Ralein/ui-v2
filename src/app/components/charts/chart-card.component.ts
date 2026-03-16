@@ -1,60 +1,42 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-chart-card',
-  standalone: true,
-  imports: [CommonModule],
   template: `
-    <div [class]="dark ? 'premium-glass-dark p-7 flex flex-col' : 'premium-glass p-7 flex flex-col'" 
-         [class.animate-fade-in-up]="true"
-         [style.height]="height"
-         [style.animation-delay]="delay">
+    <div class="chart-card" [style.height]="height">
       
-      <div class="flex justify-between items-center mb-5 relative z-10">
-        <div>
-          <h3 [class]="dark ? 'text-xl font-black text-white' : 'text-xl font-black text-[#2B3674]'">
-            {{ title }}
-          </h3>
-          @if (subtitle) {
-            <p [class]="dark ? 'text-sm text-white/40 mt-1' : 'text-sm text-[#A3AED0] font-medium mt-1'">
-              {{ subtitle }}
-            </p>
-          }
+      <div class="chart-card__header">
+        <div class="chart-card__title-wrap">
+          <h3 class="chart-card__title">{{ title }}</h3>
+          <p class="chart-card__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
         </div>
         
-        <div class="flex items-center gap-2">
+        <div class="chart-card__actions">
             <ng-content select="[header-actions]"></ng-content>
-            @if (showLive) {
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-bold text-emerald-500 tracking-wider">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-                    LIVE
-                </span>
-            }
+            <span *ngIf="showLive" class="chart-card__live-badge">
+                <span class="chart-card__live-dot"></span>
+                LIVE
+            </span>
         </div>
       </div>
 
-      <div class="flex-1 relative min-h-0 z-10">
+      <div class="chart-card__body">
         <ng-content></ng-content>
       </div>
 
-      @if (showFooter) {
-        <div class="mt-4 pt-4 border-t border-white/5 relative z-10">
-            <ng-content select="[footer]"></ng-content>
-        </div>
-      }
+      <div *ngIf="showFooter" class="chart-card__footer">
+        <ng-content select="[footer]"></ng-content>
+      </div>
     </div>
   `,
-  styles: [`
-    :host { display: block; }
-  `]
+  styleUrls: ['./chart-card.component.css']
 })
 export class ChartCardComponent {
   @Input() title = '';
   @Input() subtitle = '';
-  @Input() dark = false;
+  // @Input() dark = false; // removed, not needed for pure clean B2B
   @Input() height = '340px';
-  @Input() delay = '0ms';
+  // @Input() delay = '0ms'; // removed animations for now
   @Input() showLive = false;
   @Input() showFooter = false;
 }

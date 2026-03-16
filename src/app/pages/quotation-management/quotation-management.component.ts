@@ -15,8 +15,6 @@ interface Quote {
 
 @Component({
   selector: 'app-quotation-management',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, RouterLink],
   template: `
     <div class="flex flex-col gap-6 animate-fade-in-up">
       <!-- Header Area -->

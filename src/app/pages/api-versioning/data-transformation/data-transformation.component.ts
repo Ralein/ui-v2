@@ -16,17 +16,6 @@ import { FieldMappingComponent } from './components/field-mapping.component';
 
 @Component({
   selector: 'app-data-transformation',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    FormsModule,
-    LucideAngularModule,
-    ObjectConfigComponent,
-    ApiConfigComponent,
-    DataMappingComponent,
-    FieldMappingComponent
-  ],
   template: `
   <div class="flex flex-col gap-0 animate-page-in">
 

@@ -5,8 +5,6 @@ import { LucideAngularModule, Database, Trash2, Save, ChevronDown, Code2, Braces
 
 @Component({
   selector: 'app-object-config',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="animate-in slide-in-from-bottom-4 fade-in duration-500">
 

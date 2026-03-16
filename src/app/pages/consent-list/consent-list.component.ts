@@ -18,8 +18,6 @@ interface Consent {
 
 @Component({
   selector: 'app-consent-list',
-  standalone: true,
-  imports: [RouterLink, CommonModule, FormsModule, NgClass, LucideAngularModule],
   template: `
     <div class="flex flex-col gap-6 animate-fade-in-up">
       <!-- Header Area -->

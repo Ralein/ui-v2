@@ -1,0 +1,108 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-title">
+      <h1>Dashboard</h1>
+      <p>Operational Dynamics & Metrics</p>
+    </div>
+    <div class="header-controls">
+      <select class="control-select">
+        <option>FY 2026</option>
+        <option>FY 2025</option>
+      </select>
+      <div class="divider"></div>
+      <select class="control-select">
+        <option>February</option>
+        <option>January</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <app-stats-card title="Active Consents" count="527" iconType="chart" iconBgColor="bg-primary-light" iconColor="text-primary" [loading]="isLoading" animDelay="0ms"></app-stats-card>
+    <app-stats-card title="Revoked" count="98" iconType="alert" iconBgColor="bg-warning-light" iconColor="text-warning" [loading]="isLoading" animDelay="50ms"></app-stats-card>
+    <app-stats-card title="Expired" count="30469" iconType="time" iconBgColor="bg-accent-light" iconColor="text-accent" [loading]="isLoading" animDelay="100ms"></app-stats-card>
+    <app-stats-card title="Suspended" count="0" iconType="pause" iconBgColor="bg-gray-light" iconColor="text-gray" [loading]="isLoading" animDelay="150ms"></app-stats-card>
+    <app-stats-card title="Quotes" count="2642" iconType="description" iconBgColor="bg-success-light" iconColor="text-success" [loading]="isLoading" animDelay="200ms"></app-stats-card>
+  </div>
+
+  <!-- Row 1: Consent & TPP -->
+  <div class="charts-row cols-2">
+    <app-chart-card title="Consent Analysis" subtitle="Radial breakdown by authorization status" [showLive]="true" delay="100ms" height="420px">
+      <div *ngIf="isLoading" class="loading-state">
+        <div class="skeleton skeleton-circle skeleton-lg"></div>
+      </div>
+      <app-consent-analysis-chart *ngIf="!isLoading" [data]="consentData"></app-consent-analysis-chart>
+    </app-chart-card>
+
+    <app-chart-card title="TPP Wise Consent Requests" subtitle="Distribution by client platform" delay="200ms" height="420px">
+      <div *ngIf="isLoading" class="loading-state list-skeleton">
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+        <div class="skeleton skeleton-line long"></div>
+      </div>
+      <app-tpp-requests-chart *ngIf="!isLoading" [data]="tppData"></app-tpp-requests-chart>
+    </app-chart-card>
+  </div>
+
+  <!-- Row 2: Quotes Deep-dive -->
+  <div class="charts-row cols-3">
+    <app-chart-card title="Quote Traffic" subtitle="Monthly Generation vs Acceptance trends" delay="300ms" height="380px">
+      <div header-actions *ngIf="!isLoading" class="chart-legend inline">
+        <div class="legend-item"><span class="dot dot-primary"></span><span>GEN</span></div>
+        <div class="legend-item"><span class="dot dot-accent"></span><span>ACC</span></div>
+      </div>
+      
+      <div *ngIf="isLoading" class="loading-state bars-skeleton">
+        <div class="skeleton skeleton-bar h-lg"></div>
+        <div class="skeleton skeleton-bar h-sm"></div>
+        <div class="skeleton skeleton-bar h-xl"></div>
+        <div class="skeleton skeleton-bar h-md"></div>
+        <div class="skeleton skeleton-bar h-lg"></div>
+        <div class="skeleton skeleton-bar h-xs"></div>
+      </div>
+      <app-quote-traffic-chart *ngIf="!isLoading"></app-quote-traffic-chart>
+    </app-chart-card>
+
+    <app-chart-card title="Quote Status" subtitle="Distribution of quotes across states" delay="400ms" [showFooter]="true" height="380px">
+      <div *ngIf="isLoading" class="loading-state content-center">
+        <div class="skeleton skeleton-donut"></div>
+        <div class="skeleton-legend">
+          <div class="skeleton skeleton-line inline"></div>
+          <div class="skeleton skeleton-line inline"></div>
+          <div class="skeleton skeleton-line inline"></div>
+        </div>
+      </div>
+      <app-quote-status-chart *ngIf="!isLoading" [data]="quoteStatusData"></app-quote-status-chart>
+      
+      <div footer *ngIf="!isLoading" class="chart-footer-legend">
+        <div *ngFor="let item of quoteStatusData" class="legend-item-rich">
+          <span class="dot" [style.background]="item.color" [style.box-shadow]="'0 0 8px ' + item.color"></span>
+          <span class="label">{{ item.label }}</span>
+          <span class="value">{{ item.value }}</span>
+        </div>
+      </div>
+    </app-chart-card>
+
+    <app-chart-card title="Quote LOB" subtitle="Volume breakdown by Business Line" delay="500ms" height="380px">
+      <div *ngIf="isLoading" class="loading-state list-skeleton bar-list">
+        <div class="skeleton skeleton-row"></div>
+        <div class="skeleton skeleton-row short"></div>
+        <div class="skeleton skeleton-row long"></div>
+        <div class="skeleton skeleton-row medium"></div>
+      </div>
+      <app-quote-lob-chart *ngIf="!isLoading" [data]="quoteLobData"></app-quote-lob-chart>
+    </app-chart-card>
+  </div>
+
+  <!-- Row 3: LOB & API -->
+  <div class="charts-row cols-1">
+    <app-chart-card title="LOB Distribution" subtitle="Portfolio weight by Line of Business" delay="600ms" height="360px">
+      <div *ngIf="isLoading" class="loading-state">
+        <div class="skeleton skeleton-circle skeleton-xl"></div>
+      </div>
+      <app-lob-distribution-chart *ngIf="!isLoading" [data]="lobLegend"></app-lob-distribution-chart>
+    </app-chart-card>
+  </div>
+</div>

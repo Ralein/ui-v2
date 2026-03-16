@@ -2,9 +2,7 @@ import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, Input, Outp
 import { CommonModule } from '@angular/common';
 
 @Component({
-    template: '',
-    standalone: true,
-    imports: [CommonModule]
+    template: ''
 })
 export abstract class BaseChartComponent implements AfterViewInit, OnDestroy {
     @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;

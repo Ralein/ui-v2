@@ -7,8 +7,6 @@ import { UserService, UserProfile } from '../../services/user.service';
 
 @Component({
   selector: 'app-user-profile',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule, RouterLink],
   template: `
     <div class="flex flex-col gap-6 animate-fade-in-up">
       <!-- Header Area -->

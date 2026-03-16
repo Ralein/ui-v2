@@ -6,8 +6,6 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-api-versioning',
-  standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="flex flex-col gap-0 animate-page-in relative pb-8">
 

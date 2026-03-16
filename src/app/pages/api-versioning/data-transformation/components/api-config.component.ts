@@ -4,8 +4,6 @@ import { LucideAngularModule, UploadCloud, FileJson, CheckCircle2, Copy, Check, 
 
 @Component({
   selector: 'app-api-config',
-  standalone: true,
-  imports: [CommonModule, LucideAngularModule],
   template: `
     <div class="grid grid-cols-12 gap-5 animate-in slide-in-from-bottom-4 fade-in duration-500">
 
