@@ -1,0 +1,2946 @@
+
+> ui-app@0.0.0 build
+> ng build
+
+- Building...
+
+Application bundle generation failed. [10.173 seconds]
+
+✘ [ERROR] NG8001: 'app-sidebar' is not a known element:
+1. If 'app-sidebar' is an Angular component, then verify that it is part of this module.
+2. If 'app-sidebar' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/app.html:6:6:
+      6 │       <app-sidebar (sidebarToggle)="onSidebarToggle($event)" [sideb...
+        ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'boolean'. [plugin angular-compiler]
+
+    src/app/app.html:6:52:
+      6 │ ...ebarToggle)="onSidebarToggle($event)" [sidebarCollapsed]="sideba...
+        ╵                                 ~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'sidebarCollapsed' since it isn't a known property of 'app-sidebar'.
+1. If 'app-sidebar' is an Angular component and it has 'sidebarCollapsed' input, then verify that it is part of this module.
+2. If 'app-sidebar' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/app.html:6:61:
+      6 │ ...oggle($event)" [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-header' is not a known element:
+1. If 'app-header' is an Angular component, then verify that it is part of this module.
+2. If 'app-header' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/app.html:14:8:
+      14 │         <app-header [sidebarCollapsed]="sidebarCollapsed"></app-he...
+         ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'sidebarCollapsed' since it isn't a known property of 'app-header'.
+1. If 'app-header' is an Angular component and it has 'sidebarCollapsed' input, then verify that it is part of this module.
+2. If 'app-header' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/app.html:14:20:
+      14 │ ...   <app-header [sidebarCollapsed]="sidebarCollapsed"></app-header>
+         ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'router-outlet' is not a known element:
+1. If 'router-outlet' is an Angular component, then verify that it is part of this module.
+2. If 'router-outlet' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/app.html:20:6:
+      20 │       <router-outlet></router-outlet>
+         ╵       ~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component AppComponent.
+
+    src/app/app.ts:6:15:
+      6 │   templateUrl: './app.html',
+        ╵                ~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2307: Cannot find module '@angular/platform-browser-animations' or its corresponding type declarations. [plugin angular-compiler]
+
+    src/app/app.module.ts:3:40:
+      3 │ ...wserAnimationsModule } from '@angular/platform-browser-animations';
+        ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] Could not resolve "@angular/platform-browser-animations"
+
+    src/app/app.module.ts:4:40:
+      4 │ ...wserAnimationsModule } from '@angular/platform-browser-animations';
+        ╵                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@angular/platform-browser-animations" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+
+✘ [ERROR] TS2322: Type 'typeof BaseChartComponent' is not assignable to type 'any[] | Type<any>'.
+  Type 'typeof BaseChartComponent' is not assignable to type 'Type<any>'.
+    Cannot assign an abstract constructor type to a non-abstract constructor type. [plugin angular-compiler]
+
+    src/app/app.module.ts:76:4:
+      76 │     BaseChartComponent,
+         ╵     ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS-991010: Value at position 1 in the NgModule.imports of AppModule is not a reference
+  Value could not be determined statically. [plugin angular-compiler]
+
+    src/app/app.module.ts:103:11:
+      103 │   imports: [
+          ╵            ^
+
+  Unknown reference.
+
+    src/app/app.module.ts:105:4:
+      105 │     BrowserAnimationsModule,
+          ╵     ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'routerLink' since it isn't a known property of 'a'. [plugin angular-compiler]
+
+    src/app/components/sidebar/sidebar.component.html:23:6:
+      23 │       [routerLink]="item.route"
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component SidebarComponent.
+
+    src/app/components/sidebar/sidebar.component.ts:12:15:
+      12 │   templateUrl: './sidebar.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'routerLinkActiveOptions' since it isn't a known property of 'a'. [plugin angular-compiler]
+
+    src/app/components/sidebar/sidebar.component.html:25:6:
+      25 │       [routerLinkActiveOptions]="{ exact: !!item.exact }"
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component SidebarComponent.
+
+    src/app/components/sidebar/sidebar.component.ts:12:15:
+      12 │   templateUrl: './sidebar.component.html',
+         ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngStyle' since it isn't a known property of 'div'. [plugin angular-compiler]
+
+    src/app/components/stats-card/stats-card.component.html:2:37:
+      2 │ ...lass="stats-card__icon-wrap" [ngStyle]="{ background: iconBgHex }">
+        ╵                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component StatsCardComponent.
+
+    src/app/components/stats-card/stats-card.component.ts:5:15:
+      5 │   templateUrl: './stats-card.component.html',
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngStyle' since it isn't a known property of 'span'. [plugin angular-compiler]
+
+    src/app/components/stats-card/stats-card.component.html:3:59:
+      3 │ ...ts-card__icon" [ngStyle]="{ color: iconColorHex }">{{ iconName }...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component StatsCardComponent.
+
+    src/app/components/stats-card/stats-card.component.ts:5:15:
+      5 │   templateUrl: './stats-card.component.html',
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2354: This syntax requires an imported helper but module 'tslib' cannot be found. [plugin angular-compiler]
+
+    src/app/components/stats-card/stats-card.component.ts:3:0:
+      3 │ @Component({
+        ╵ ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:29:12:
+      29 │             <lucide-icon [img]="ChevronDown" class="absolute right...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:29:25:
+      29 │             <lucide-icon [img]="ChevronDown" class="absolute right...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:50:14:
+      50 │ ...          <lucide-icon [img]="Activity" class="w-[18px] h-[18px...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:50:27:
+      50 │               <lucide-icon [img]="Activity" class="w-[18px] h-[18p...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:98:14:
+      98 │ ...          <lucide-icon [img]="Clock" class="w-[18px] h-[18px] t...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:98:27:
+      98 │               <lucide-icon [img]="Clock" class="w-[18px] h-[18px] ...
+         ╵                            ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:158:14:
+      158 │ ...          <lucide-icon [img]="PieChart" class="w-[18px] h-[18p...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:158:27:
+      158 │ ...          <lucide-icon [img]="PieChart" class="w-[18px] h-[18p...
+          ╵                           ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:178:14:
+      178 │ ...          <lucide-icon [img]="Info" class="w-[18px] h-[18px] t...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:178:27:
+      178 │               <lucide-icon [img]="Info" class="w-[18px] h-[18px] ...
+          ╵                            ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:231:14:
+      231 │ ...          <lucide-icon [img]="BarChart3" class="w-[18px] h-[18...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:231:27:
+      231 │ ...          <lucide-icon [img]="BarChart3" class="w-[18px] h-[18...
+          ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8004: No pipe found with name 'number'. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:249:57:
+      249 │ ...        <span class="val">{{ tooltipData.total | number }}</span>
+          ╵                                                     ~~~~~~
+
+
+✘ [ERROR] NG8004: No pipe found with name 'number'. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:254:59:
+      254 │ ...      <span class="val">{{ tooltipData.success | number }}</span>
+          ╵                                                     ~~~~~~
+
+
+✘ [ERROR] NG8004: No pipe found with name 'number'. [plugin angular-compiler]
+
+    src/app/pages/api-monitoring/api-monitoring.component.ts:259:58:
+      259 │ ...       <span class="val">{{ tooltipData.failed | number }}</span>
+          ╵                                                     ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:37:16:
+      37 │ ...           <lucide-icon [img]="Plus" class="w-4 h-4"></lucide-i...
+         ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:37:29:
+      37 │                 <lucide-icon [img]="Plus" class="w-4 h-4"></lucide...
+         ╵                              ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:49:16:
+      49 │ ...          <lucide-icon [img]="Settings2" class="w-6 h-6 text-wh...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:49:29:
+      49 │ ...          <lucide-icon [img]="Settings2" class="w-6 h-6 text-wh...
+         ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:86:24:
+      86 │                         [ngModel]="selectedLob()"
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:87:53:
+      87 │                         (ngModelChange)="onLobChange($event)"
+         ╵                                                      ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:96:22:
+      96 │ ...          <lucide-icon [img]="ChevronDown" class="select-chevro...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:96:35:
+      96 │ ...         <lucide-icon [img]="ChevronDown" class="select-chevron...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:105:24:
+      105 │                         [ngModel]="selectedProcessFlow()"
+          ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:106:61:
+      106 │ ...                    (ngModelChange)="onProcessFlowChange($event)"
+          ╵                                                             ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:114:22:
+      114 │ ...          <lucide-icon [img]="ChevronDown" class="select-chevr...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:114:35:
+      114 │ ...         <lucide-icon [img]="ChevronDown" class="select-chevro...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:123:24:
+      123 │                         [ngModel]="apiVersionSelected()"
+          ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:124:57:
+      124 │                         (ngModelChange)="onVersionChange($event)"
+          ╵                                                          ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:132:22:
+      132 │ ...          <lucide-icon [img]="ChevronDown" class="select-chevr...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:132:35:
+      132 │ ...         <lucide-icon [img]="ChevronDown" class="select-chevro...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:141:24:
+      141 │                         [ngModel]="selectedEndpoint()"
+          ╵                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:142:62:
+      142 │ ...                   (ngModelChange)="selectedEndpoint.set($event)"
+          ╵                                                             ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:150:22:
+      150 │ ...          <lucide-icon [img]="ChevronDown" class="select-chevr...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:150:35:
+      150 │ ...         <lucide-icon [img]="ChevronDown" class="select-chevro...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:162:22:
+      162 │ ...          <lucide-icon [img]="Search" class="absolute left-3.5...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:162:35:
+      162 │ ...           <lucide-icon [img]="Search" class="absolute left-3....
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:169:88:
+      169 │ ...="Filter"><lucide-icon [img]="Filter" class="w-4 h-4"></lucide...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:169:101:
+      169 │ ...e="Filter"><lucide-icon [img]="Filter" class="w-4 h-4"></lucid...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:170:62:
+      170 │ ...e="Print"><lucide-icon [img]="Printer" class="w-4 h-4"></lucid...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:170:75:
+      170 │ ...le="Print"><lucide-icon [img]="Printer" class="w-4 h-4"></luci...
+          ╵                            ~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:171:61:
+      171 │ ...le="Save"><lucide-icon [img]="Save" class="w-4 h-4"></lucide-i...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:171:74:
+      171 │ ...itle="Save"><lucide-icon [img]="Save" class="w-4 h-4"></lucide...
+          ╵                             ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:172:90:
+      172 │ ...port CSV"><lucide-icon [img]="Download" class="w-4 h-4"></luci...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:172:103:
+      172 │ ...port CSV"><lucide-icon [img]="Download" class="w-4 h-4"></luci...
+          ╵                           ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:173:63:
+      173 │ ...="Expand"><lucide-icon [img]="Maximize2" class="w-4 h-4"></luc...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:173:76:
+      173 │ ...="Expand"><lucide-icon [img]="Maximize2" class="w-4 h-4"></luc...
+          ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:224:38:
+      224 │ ...          <lucide-icon [img]="Eye" class="w-3.5 h-3.5"></lucid...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:224:51:
+      224 │ ...             <lucide-icon [img]="Eye" class="w-3.5 h-3.5"></lu...
+          ╵                              ~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:228:37:
+      228 │ ...          <lucide-icon [img]="PlusCircle" class="w-3.5 h-3.5">...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:228:50:
+      228 │ ...         <lucide-icon [img]="PlusCircle" class="w-3.5 h-3.5"><...
+          ╵                          ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:232:37:
+      232 │ ...          <lucide-icon [img]="XCircle" class="w-3.5 h-3.5"></l...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:232:50:
+      232 │ ...           <lucide-icon [img]="XCircle" class="w-3.5 h-3.5"></...
+          ╵                            ~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:239:38:
+      239 │ ...          <lucide-icon [img]="Edit3" class="w-3.5 h-3.5"></luc...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:239:51:
+      239 │ ...            <lucide-icon [img]="Edit3" class="w-3.5 h-3.5"></l...
+          ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:243:37:
+      243 │ ...          <lucide-icon [img]="Trash2" class="w-3.5 h-3.5"></lu...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:243:50:
+      243 │ ...           <lucide-icon [img]="Trash2" class="w-3.5 h-3.5"></l...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:247:37:
+      247 │ ...          <lucide-icon [img]="Zap" class="w-3.5 h-3.5"></lucid...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:247:50:
+      247 │ ...             <lucide-icon [img]="Zap" class="w-3.5 h-3.5"></lu...
+          ╵                              ~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:261:23:
+      261 │ ...          <lucide-icon [img]="Settings2" class="w-10 h-10 text...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/api-versioning.component.ts:261:36:
+      261 │ ...          <lucide-icon [img]="Settings2" class="w-10 h-10 text...
+          ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:24:14:
+      24 │ ...          <lucide-icon [img]="UploadCloud" class="w-7 h-7 text-...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:24:27:
+      24 │ ...         <lucide-icon [img]="UploadCloud" class="w-7 h-7 text-[...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:43:12:
+      43 │             <lucide-icon [img]="FileCode" class="w-3.5 h-3.5 text-...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:43:25:
+      43 │             <lucide-icon [img]="FileCode" class="w-3.5 h-3.5 text-...
+         ╵                          ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:61:14:
+      61 │ ...          <lucide-icon [img]="Braces" class="w-3.5 h-3.5 text-i...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:61:27:
+      61 │               <lucide-icon [img]="Braces" class="w-3.5 h-3.5 text-...
+         ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:65:14:
+      65 │ ...          <lucide-icon [img]="copied() ? Check : Copy" class="w...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/api-config.component.ts:65:27:
+      65 │ ...   <lucide-icon [img]="copied() ? Check : Copy" class="w-3.5 h-...
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:22:12:
+      22 │             <lucide-icon [img]="Search" class="entity-search-icon ...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:22:25:
+      22 │             <lucide-icon [img]="Search" class="entity-search-icon ...
+         ╵                          ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:26:14:
+      26 │               [(ngModel)]="searchQuery"
+         ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:43:14:
+      43 │               <lucide-icon
+         ╵               ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:45:16:
+      45 │                 [img]="ArrowRight"
+         ╵                 ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:64:14:
+      64 │ ...          <lucide-icon [img]="Hash" class="w-3.5 h-3.5 text-[#4...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/data-mapping.component.ts:64:27:
+      64 │               <lucide-icon [img]="Hash" class="w-3.5 h-3.5 text-[#...
+         ╵                            ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:25:16:
+      25 │ ...          <lucide-icon [img]="Link2" class="w-3.5 h-3.5 text-[#...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:25:29:
+      25 │ ...            <lucide-icon [img]="Link2" class="w-3.5 h-3.5 text-...
+         ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:35:16:
+      35 │ ...          <lucide-icon [img]="Search" class="absolute right-1 t...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:35:29:
+      35 │ ...            <lucide-icon [img]="Search" class="absolute right-1...
+         ╵                             ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:36:35:
+      36 │ ...put type="text" [(ngModel)]="mappingSearchQuery" placeholder="S...
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:39:16:
+      39 │ ...          <lucide-icon [img]="Unlink" class="w-3.5 h-3.5"></luc...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:39:29:
+      39 │ ...            <lucide-icon [img]="Unlink" class="w-3.5 h-3.5"></l...
+         ╵                             ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:75:18:
+      75 │ ...          <lucide-icon [img]="ArrowRight" class="connector-arro...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:75:31:
+      75 │ ...          <lucide-icon [img]="ArrowRight" class="connector-arro...
+         ╵                           ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:86:22:
+      86 │ ...          <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5 ...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:86:35:
+      86 │ ...         <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5 t...
+         ╵                          ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:93:22:
+      93 │ ...             <lucide-icon [img]="X" class="w-3 h-3"></lucide-icon>
+         ╵                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:93:35:
+      93 │ ...              <lucide-icon [img]="X" class="w-3 h-3"></lucide-i...
+         ╵                               ~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:106:20:
+      106 │ ...           <lucide-icon [img]="Zap" class="w-3 h-3"></lucide-i...
+          ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:106:33:
+      106 │ ...             <lucide-icon [img]="Zap" class="w-3 h-3"></lucide...
+          ╵                              ~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:110:20:
+      110 │ ...          <lucide-icon [img]="Trash2" class="w-3 h-3"></lucide...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:110:33:
+      110 │ ...           <lucide-icon [img]="Trash2" class="w-3 h-3"></lucid...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:134:16:
+      134 │ ...          <lucide-icon [img]="Play" class="w-3.5 h-3.5"></luci...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:134:29:
+      134 │ ...            <lucide-icon [img]="Play" class="w-3.5 h-3.5"></lu...
+          ╵                             ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:138:16:
+      138 │ ...          <lucide-icon [img]="SaveIcon" class="w-3.5 h-3.5"></...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:138:29:
+      138 │ ...          <lucide-icon [img]="SaveIcon" class="w-3.5 h-3.5"></...
+          ╵                           ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:161:12:
+      161 │             <lucide-icon [img]="Search" class="lfi-search-icon h-...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:161:25:
+      161 │             <lucide-icon [img]="Search" class="lfi-search-icon h-...
+          ╵                          ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:162:31:
+      162 │ ...ut type="text" [(ngModel)]="sidebarSearchQuery" placeholder="S...
+          ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:170:20:
+      170 │ ...          <lucide-icon [img]="ChevronRight" class="w-3 h-3 tex...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/field-mapping.component.ts:170:33:
+      170 │ ...        <lucide-icon [img]="ChevronRight" class="w-3 h-3 text-...
+          ╵                         ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:17:12:
+      17 │             <lucide-icon [img]="Database" class="w-7 h-7 text-[#43...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:17:25:
+      17 │             <lucide-icon [img]="Database" class="w-7 h-7 text-[#43...
+         ╵                          ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:28:10:
+      28 │           <lucide-icon [img]="Database" class="w-4 h-4"></lucide-i...
+         ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:28:23:
+      28 │           <lucide-icon [img]="Database" class="w-4 h-4"></lucide-i...
+         ╵                        ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:39:12:
+      39 │             <lucide-icon [img]="Braces" class="w-4 h-4 text-[#4318...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:39:25:
+      39 │             <lucide-icon [img]="Braces" class="w-4 h-4 text-[#4318...
+         ╵                          ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:46:14:
+      46 │ ...          <lucide-icon [img]="Plus" class="w-3.5 h-3.5"></lucid...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:46:27:
+      46 │               <lucide-icon [img]="Plus" class="w-3.5 h-3.5"></luci...
+         ╵                            ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:51:14:
+      51 │ ...          <lucide-icon [img]="Save" class="w-3.5 h-3.5"></lucid...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:51:27:
+      51 │               <lucide-icon [img]="Save" class="w-3.5 h-3.5"></luci...
+         ╵                            ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:61:14:
+      61 │ ...          <lucide-icon [img]="Plus" class="w-4 h-4 text-[#4318F...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:61:27:
+      61 │               <lucide-icon [img]="Plus" class="w-4 h-4 text-[#4318...
+         ╵                            ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:70:18:
+      70 │                   [ngModel]="newObjectName()"
+         ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:71:53:
+      71 │ ...  (ngModelChange)="newObjectName.set($event); addError.set('')" />
+         ╵                                         ~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'textarea'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:78:18:
+      78 │                   [ngModel]="newObjectJson()"
+         ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:79:53:
+      79 │ ...     (ngModelChange)="newObjectJson.set($event); addError.set('')"
+         ╵                                            ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:87:18:
+      87 │ ...          <lucide-icon [img]="Check" class="w-3.5 h-3.5"></luci...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:87:31:
+      87 │ ...            <lucide-icon [img]="Check" class="w-3.5 h-3.5"></lu...
+         ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:110:18:
+      110 │ ...          <lucide-icon [img]="Code2" class="w-3.5 h-3.5 text-[...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:110:31:
+      110 │ ...            <lucide-icon [img]="Code2" class="w-3.5 h-3.5 text...
+          ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:121:18:
+      121 │ ...          <lucide-icon [img]="Trash2" class="w-3 h-3"></lucide...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:121:31:
+      121 │ ...           <lucide-icon [img]="Trash2" class="w-3 h-3"></lucid...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:131:20:
+      131 │ ...          <lucide-icon [img]="ChevronDown" class="w-4 h-4"></l...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:131:33:
+      131 │ ...         <lucide-icon [img]="ChevronDown" class="w-4 h-4"></lu...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:155:26:
+      155 │ ...          <lucide-icon [img]="Pencil" class="w-3 h-3"></lucide...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:155:39:
+      155 │ ...           <lucide-icon [img]="Pencil" class="w-3 h-3"></lucid...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:162:26:
+      162 │ ...            <lucide-icon [img]="X" class="w-3 h-3"></lucide-icon>
+          ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:162:39:
+      162 │ ...              <lucide-icon [img]="X" class="w-3 h-3"></lucide-...
+          ╵                               ~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:166:26:
+      166 │ ...          <lucide-icon [img]="Check" class="w-3 h-3"></lucide-...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:166:39:
+      166 │ ...            <lucide-icon [img]="Check" class="w-3 h-3"></lucid...
+          ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'textarea'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:182:20:
+      182 │                     [ngModel]="editDraft()"
+          ╵                     ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:183:51:
+      183 │ ...    (ngModelChange)="editDraft.set($event); editError.set(false)"
+          ╵                                       ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:198:10:
+      198 │           <lucide-icon [img]="Database" class="w-8 h-8 text-[#E2E...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/components/object-config.component.ts:198:23:
+      198 │           <lucide-icon [img]="Database" class="w-8 h-8 text-[#E2E...
+          ╵                        ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:43:14:
+      43 │ ...          <lucide-icon [img]="Share2" class="w-6 h-6 text-white...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:43:27:
+      43 │               <lucide-icon [img]="Share2" class="w-6 h-6 text-whit...
+         ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:52:18:
+      52 │ ...          <lucide-icon [img]="Layout" class="w-3.5 h-3.5 text-i...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:52:31:
+      52 │ ...            <lucide-icon [img]="Layout" class="w-3.5 h-3.5 text...
+         ╵                             ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:57:18:
+      57 │ ...          <lucide-icon [img]="Globe" class="w-3.5 h-3.5 text-in...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:57:31:
+      57 │ ...            <lucide-icon [img]="Globe" class="w-3.5 h-3.5 text-...
+         ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:62:18:
+      62 │ ...          <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5"...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:62:31:
+      62 │ ...         <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5">...
+         ╵                          ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:69:12:
+      69 │             <lucide-icon [img]="Plus" class="w-4 h-4"></lucide-icon>
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:69:25:
+      69 │             <lucide-icon [img]="Plus" class="w-4 h-4"></lucide-icon>
+         ╵                          ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:87:16:
+      87 │ ...          <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5 ...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:87:29:
+      87 │ ...         <lucide-icon [img]="CheckCircle2" class="w-3.5 h-3.5 t...
+         ╵                          ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:93:12:
+      93 │             <lucide-icon [img]="tab.icon" class="w-4 h-4 flex-shri...
+         ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:93:25:
+      93 │             <lucide-icon [img]="tab.icon" class="w-4 h-4 flex-shri...
+         ╵                          ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:115:14:
+      115 │               [ngModel]="selectedLob()"
+          ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:116:43:
+      116 │               (ngModelChange)="onLobChange($event)"
+          ╵                                            ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:125:12:
+      125 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:125:25:
+      125 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:133:14:
+      133 │               [ngModel]="selectedProcessFlow()"
+          ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:134:51:
+      134 │               (ngModelChange)="onProcessFlowChange($event)"
+          ╵                                                    ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:141:12:
+      141 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:141:25:
+      141 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:149:14:
+      149 │               [ngModel]="docVersion()"
+          ╵               ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:150:46:
+      150 │               (ngModelChange)="docVersion.set($event)"
+          ╵                                               ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:157:12:
+      157 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:157:25:
+      157 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:165:14:
+      165 │               [ngModel]="selectedEndpoint()"
+          ╵               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5: Argument of type 'Event' is not assignable to parameter of type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:166:52:
+      166 │               (ngModelChange)="selectedEndpoint.set($event)"
+          ╵                                                     ~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:173:12:
+      173 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:173:25:
+      173 │             <lucide-icon [img]="ChevronDown" class="absolute righ...
+          ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:179:13:
+      179 │              <lucide-icon [img]="Settings2" class="w-4 h-4"></luc...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:179:26:
+      179 │              <lucide-icon [img]="Settings2" class="w-4 h-4"></luc...
+          ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-object-config' is not a known element:
+1. If 'app-object-config' is an Angular component, then verify that it is part of this module.
+2. If 'app-object-config' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:190:6:
+      190 │       <app-object-config *ngIf="activeTab() === 'object'"></app-o...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-api-config' is not a known element:
+1. If 'app-api-config' is an Angular component, then verify that it is part of this module.
+2. If 'app-api-config' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:192:6:
+      192 │       <app-api-config
+          ╵       ~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'jsonContent' since it isn't a known property of 'app-api-config'.
+1. If 'app-api-config' is an Angular component and it has 'jsonContent' input, then verify that it is part of this module.
+2. If 'app-api-config' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:194:8:
+      194 │         [jsonContent]="jsonContent"
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG2: Type 'Event' is not assignable to type 'string'. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:195:25:
+      195 │         (contentChange)="jsonContent = $event">
+          ╵                          ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-data-mapping' is not a known element:
+1. If 'app-data-mapping' is an Angular component, then verify that it is part of this module.
+2. If 'app-data-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:198:6:
+      198 │       <app-data-mapping
+          ╵       ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'entities' since it isn't a known property of 'app-data-mapping'.
+1. If 'app-data-mapping' is an Angular component and it has 'entities' input, then verify that it is part of this module.
+2. If 'app-data-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:200:8:
+      200 │         [entities]="entities"
+          ╵         ~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'mappingData' since it isn't a known property of 'app-data-mapping'.
+1. If 'app-data-mapping' is an Angular component and it has 'mappingData' input, then verify that it is part of this module.
+2. If 'app-data-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:201:8:
+      201 │         [mappingData]="mappingData"
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'activeEntity' since it isn't a known property of 'app-data-mapping'.
+1. If 'app-data-mapping' is an Angular component and it has 'activeEntity' input, then verify that it is part of this module.
+2. If 'app-data-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:202:8:
+      202 │         [activeEntity]="activeEntity">
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-field-mapping' is not a known element:
+1. If 'app-field-mapping' is an Angular component, then verify that it is part of this module.
+2. If 'app-field-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:205:6:
+      205 │       <app-field-mapping
+          ╵       ~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'mappingRules' since it isn't a known property of 'app-field-mapping'.
+1. If 'app-field-mapping' is an Angular component and it has 'mappingRules' input, then verify that it is part of this module.
+2. If 'app-field-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:207:8:
+      207 │         [mappingRules]="mappingRules"
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'lfiFieldGroups' since it isn't a known property of 'app-field-mapping'.
+1. If 'app-field-mapping' is an Angular component and it has 'lfiFieldGroups' input, then verify that it is part of this module.
+2. If 'app-field-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:208:8:
+      208 │         [lfiFieldGroups]="lfiFieldGroups"
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'isEditMode' since it isn't a known property of 'app-field-mapping'.
+1. If 'app-field-mapping' is an Angular component and it has 'isEditMode' input, then verify that it is part of this module.
+2. If 'app-field-mapping' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/api-versioning/data-transformation/data-transformation.component.ts:209:8:
+      209 │         [isEditMode]="isEditMode()">
+          ╵         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:32:16:
+      32 │ ...          <lucide-icon [img]="ChevronLeft" class="w-4 h-4 group...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:32:29:
+      32 │ ...         <lucide-icon [img]="ChevronLeft" class="w-4 h-4 group-...
+         ╵                          ~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:46:16:
+      46 │ ...          <lucide-icon [img]="Download" class="w-3.5 h-3.5"></l...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:46:29:
+      46 │ ...           <lucide-icon [img]="Download" class="w-3.5 h-3.5"></...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:57:16:
+      57 │ ...          <lucide-icon [img]="Activity" class="w-6 h-6 text-whi...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:57:29:
+      57 │ ...           <lucide-icon [img]="Activity" class="w-6 h-6 text-wh...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:66:20:
+      66 │ ...          <lucide-icon [img]="Clock" class="w-3.5 h-3.5"></luci...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:66:33:
+      66 │ ...            <lucide-icon [img]="Clock" class="w-3.5 h-3.5"></lu...
+         ╵                             ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:71:20:
+      71 │ ...          <lucide-icon [img]="Terminal" class="w-3.5 h-3.5"></l...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:71:33:
+      71 │ ...           <lucide-icon [img]="Terminal" class="w-3.5 h-3.5"></...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:85:18:
+      85 │ ...          <lucide-icon [img]="traceCopied() ? Check : Copy" cla...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:85:31:
+      85 │ ... <lucide-icon [img]="traceCopied() ? Check : Copy" class="w-3.5...
+         ╵                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:101:10:
+      101 │           <lucide-icon [img]="Layers" class="w-4 h-4 text-[#4318F...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:101:23:
+      101 │           <lucide-icon [img]="Layers" class="w-4 h-4 text-[#4318F...
+          ╵                        ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:106:10:
+      106 │           <lucide-icon [img]="Terminal" class="w-4 h-4 text-[#05C...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:106:23:
+      106 │           <lucide-icon [img]="Terminal" class="w-4 h-4 text-[#05C...
+          ╵                        ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:111:10:
+      111 │           <lucide-icon [img]="ExternalLink" class="w-4 h-4 text-[...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:111:23:
+      111 │           <lucide-icon [img]="ExternalLink" class="w-4 h-4 text-[...
+          ╵                        ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:116:10:
+      116 │           <lucide-icon [img]="Clock" class="w-4 h-4 text-emerald-...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:116:23:
+      116 │           <lucide-icon [img]="Clock" class="w-4 h-4 text-emerald-...
+          ╵                        ~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:121:10:
+      121 │           <lucide-icon [img]="User" class="w-4 h-4 text-indigo-40...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:121:23:
+      121 │           <lucide-icon [img]="User" class="w-4 h-4 text-indigo-40...
+          ╵                        ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:126:10:
+      126 │           <lucide-icon [img]="Info" class="w-4 h-4 text-[#4318FF]...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:126:23:
+      126 │           <lucide-icon [img]="Info" class="w-4 h-4 text-[#4318FF]...
+          ╵                        ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:145:16:
+      145 │ ...          <lucide-icon [img]="Layers" class="w-8 h-8 text-[#A3...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:145:29:
+      145 │ ...           <lucide-icon [img]="Layers" class="w-8 h-8 text-[#A...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:156:16:
+      156 │ ...          <lucide-icon [img]="Copy" class="w-3 h-3"></lucide-i...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:156:29:
+      156 │ ...            <lucide-icon [img]="Copy" class="w-3 h-3"></lucide...
+          ╵                             ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:174:18:
+      174 │ ...          <lucide-icon [img]="Copy" class="w-3 h-3"></lucide-i...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:174:31:
+      174 │ ...            <lucide-icon [img]="Copy" class="w-3 h-3"></lucide...
+          ╵                             ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:192:12:
+      192 │             <lucide-icon [img]="Search" class="w-10 h-10 text-[#4...
+          ╵             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-log-details.component.ts:192:25:
+      192 │             <lucide-icon [img]="Search" class="w-10 h-10 text-[#4...
+          ╵                          ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "button" not terminated. [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-logs.component.ts:126:15:
+      126 │                <button *ngFor="let p of getPages()"
+          ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "button". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/audit-logs/audit-logs.component.ts:136:15:
+      136 │                </button>
+          ╵                ~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "p" not terminated. [plugin angular-compiler]
+
+    src/app/pages/consent-detail/consent-detail.component.ts:272:24:
+      272 │ ...          <p class="text-[12px] font-bold tracking-[0.02em] mb...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "p". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/consent-detail/consent-detail.component.ts:274:93:
+      274 │ ....text-white/65]="selectedCardIdx() !== i">{{ card.planName }}</p>
+          ╵                                                                 ~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "button" not terminated. [plugin angular-compiler]
+
+    src/app/pages/consent-list/consent-list.component.ts:182:15:
+      182 │                <button *ngFor="let p of getPages()"
+          ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "button". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/consent-list/consent-list.component.ts:192:15:
+      192 │                </button>
+          ╵                ~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-stats-card' is not a known element:
+1. If 'app-stats-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:23:4:
+      23 │     <app-stats-card title="Active Consents" count="527" iconType="...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'loading' since it isn't a known property of 'app-stats-card'.
+1. If 'app-stats-card' is an Angular component and it has 'loading' input, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:23:129:
+      23 │ ...Color="text-primary" [loading]="isLoading" animDelay="0ms"></ap...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-stats-card' is not a known element:
+1. If 'app-stats-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:24:4:
+      24 │     <app-stats-card title="Revoked" count="98" iconType="alert" ic...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'loading' since it isn't a known property of 'app-stats-card'.
+1. If 'app-stats-card' is an Angular component and it has 'loading' input, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:24:120:
+      24 │ ...Color="text-warning" [loading]="isLoading" animDelay="50ms"></a...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-stats-card' is not a known element:
+1. If 'app-stats-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:25:4:
+      25 │     <app-stats-card title="Expired" count="30469" iconType="time" ...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'loading' since it isn't a known property of 'app-stats-card'.
+1. If 'app-stats-card' is an Angular component and it has 'loading' input, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:25:120:
+      25 │ ...nColor="text-accent" [loading]="isLoading" animDelay="100ms"></...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-stats-card' is not a known element:
+1. If 'app-stats-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:26:4:
+      26 │     <app-stats-card title="Suspended" count="0" iconType="pause" i...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'loading' since it isn't a known property of 'app-stats-card'.
+1. If 'app-stats-card' is an Angular component and it has 'loading' input, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:26:115:
+      26 │ ...conColor="text-gray" [loading]="isLoading" animDelay="150ms"></...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-stats-card' is not a known element:
+1. If 'app-stats-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:27:4:
+      27 │     <app-stats-card title="Quotes" count="2642" iconType="descript...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'loading' since it isn't a known property of 'app-stats-card'.
+1. If 'app-stats-card' is an Angular component and it has 'loading' input, then verify that it is part of this module.
+2. If 'app-stats-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:27:127:
+      27 │ ...Color="text-success" [loading]="isLoading" animDelay="200ms"></...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:32:4:
+      32 │     <app-chart-card title="Consent Analysis" subtitle="Radial brea...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'showLive' since it isn't a known property of 'app-chart-card'.
+1. If 'app-chart-card' is an Angular component and it has 'showLive' input, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:32:97:
+      32 │ ... authorization status" [showLive]="true" delay="100ms" height="...
+         ╵                           ~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-consent-analysis-chart' is not a known element:
+1. If 'app-consent-analysis-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-consent-analysis-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:36:6:
+      36 │       <app-consent-analysis-chart *ngIf="!isLoading" [data]="conse...
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'data' since it isn't a known property of 'app-consent-analysis-chart'.
+1. If 'app-consent-analysis-chart' is an Angular component and it has 'data' input, then verify that it is part of this module.
+2. If 'app-consent-analysis-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:36:53:
+      36 │ ...rt *ngIf="!isLoading" [data]="consentData"></app-consent-analys...
+         ╵                          ~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:39:4:
+      39 │     <app-chart-card title="TPP Wise Consent Requests" subtitle="Di...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-tpp-requests-chart' is not a known element:
+1. If 'app-tpp-requests-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-tpp-requests-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:45:6:
+      45 │       <app-tpp-requests-chart *ngIf="!isLoading" [data]="tppData">...
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'data' since it isn't a known property of 'app-tpp-requests-chart'.
+1. If 'app-tpp-requests-chart' is an Angular component and it has 'data' input, then verify that it is part of this module.
+2. If 'app-tpp-requests-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:45:49:
+      45 │ ...hart *ngIf="!isLoading" [data]="tppData"></app-tpp-requests-chart>
+         ╵                            ~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:51:4:
+      51 │     <app-chart-card title="Quote Traffic" subtitle="Monthly Genera...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-quote-traffic-chart' is not a known element:
+1. If 'app-quote-traffic-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-quote-traffic-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:65:6:
+      65 │       <app-quote-traffic-chart *ngIf="!isLoading"></app-quote-traf...
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:68:4:
+      68 │     <app-chart-card title="Quote Status" subtitle="Distribution of...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'showFooter' since it isn't a known property of 'app-chart-card'.
+1. If 'app-chart-card' is an Angular component and it has 'showFooter' input, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:68:103:
+      68 │ ...s across states" delay="400ms" [showFooter]="true" height="380px">
+         ╵                                   ~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-quote-status-chart' is not a known element:
+1. If 'app-quote-status-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-quote-status-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:77:6:
+      77 │       <app-quote-status-chart *ngIf="!isLoading" [data]="quoteStat...
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'data' since it isn't a known property of 'app-quote-status-chart'.
+1. If 'app-quote-status-chart' is an Angular component and it has 'data' input, then verify that it is part of this module.
+2. If 'app-quote-status-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:77:49:
+      77 │ ... *ngIf="!isLoading" [data]="quoteStatusData"></app-quote-status...
+         ╵                        ~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:88:4:
+      88 │     <app-chart-card title="Quote LOB" subtitle="Volume breakdown b...
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-quote-lob-chart' is not a known element:
+1. If 'app-quote-lob-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-quote-lob-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:95:6:
+      95 │       <app-quote-lob-chart *ngIf="!isLoading" [data]="quoteLobData...
+         ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'data' since it isn't a known property of 'app-quote-lob-chart'.
+1. If 'app-quote-lob-chart' is an Angular component and it has 'data' input, then verify that it is part of this module.
+2. If 'app-quote-lob-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:95:46:
+      95 │ ...rt *ngIf="!isLoading" [data]="quoteLobData"></app-quote-lob-chart>
+         ╵                          ~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-chart-card' is not a known element:
+1. If 'app-chart-card' is an Angular component, then verify that it is part of this module.
+2. If 'app-chart-card' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:101:4:
+      101 │     <app-chart-card title="LOB Distribution" subtitle="Portfolio ...
+          ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'app-lob-distribution-chart' is not a known element:
+1. If 'app-lob-distribution-chart' is an Angular component, then verify that it is part of this module.
+2. If 'app-lob-distribution-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:105:6:
+      105 │       <app-lob-distribution-chart *ngIf="!isLoading" [data]="lobL...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'data' since it isn't a known property of 'app-lob-distribution-chart'.
+1. If 'app-lob-distribution-chart' is an Angular component and it has 'data' input, then verify that it is part of this module.
+2. If 'app-lob-distribution-chart' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.html:105:53:
+      105 │ ...rt *ngIf="!isLoading" [data]="lobLegend"></app-lob-distributio...
+          ╵                          ~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of component DashboardComponent.
+
+    src/app/pages/dashboard/dashboard.component.ts:7:15:
+      7 │   templateUrl: './dashboard.component.html'
+        ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] TS2354: This syntax requires an imported helper but module 'tslib' cannot be found. [plugin angular-compiler]
+
+    src/app/pages/dashboard/dashboard.component.ts:4:0:
+      4 │ @Component({
+        ╵ ~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/login/login.component.ts:98:35:
+      98 │ ...  <input type="text" [(ngModel)]="username" name="username" pla...
+         ╵                         ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/login/login.component.ts:118:67:
+      118 │ ...ord ? 'text' : 'password'" [(ngModel)]="password" name="password"
+          ╵                               ~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/login/login.component.ts:139:39:
+      139 │ ...ut type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" ...
+          ╵                       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "button" not terminated. [plugin angular-compiler]
+
+    src/app/pages/quotation-management/quotation-management.component.ts:170:15:
+      170 │                <button *ngFor="let p of getPages()"
+          ╵                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "button". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/quotation-management/quotation-management.component.ts:180:15:
+      180 │                </button>
+          ╵                ~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "button" not terminated. [plugin angular-compiler]
+
+    src/app/pages/quotation-management/quote-details.component.ts:149:14:
+      149 │               <button
+          ╵               ~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "button". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/quotation-management/quote-details.component.ts:166:14:
+      166 │               </button>
+          ╵               ~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:25:14:
+      25 │ ...          <lucide-icon [img]="FileSpreadsheet" class="w-4 h-4 t...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:25:27:
+      25 │ ...       <lucide-icon [img]="FileSpreadsheet" class="w-4 h-4 text...
+         ╵                        ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:61:16:
+      61 │ ...          <lucide-icon [img]="Calendar" class="absolute right-4...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:61:29:
+      61 │ ...           <lucide-icon [img]="Calendar" class="absolute right-...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:70:16:
+      70 │ ...          <lucide-icon [img]="Calendar" class="absolute right-4...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:70:29:
+      70 │ ...           <lucide-icon [img]="Calendar" class="absolute right-...
+         ╵                            ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:78:14:
+      78 │ ...          <lucide-icon [img]="RotateCcw" class="w-3.5 h-3.5"></...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:78:27:
+      78 │ ...          <lucide-icon [img]="RotateCcw" class="w-3.5 h-3.5"></...
+         ╵                           ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:94:16:
+      94 │ ...          <lucide-icon [img]="FileSpreadsheet" class="w-4 h-4">...
+         ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:94:29:
+      94 │ ...       <lucide-icon [img]="FileSpreadsheet" class="w-4 h-4"></l...
+         ╵                        ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:104:19:
+      104 │ ...          <lucide-icon [img]="Search" class="w-8 h-8 text-[#A3...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:104:32:
+      104 │ ...           <lucide-icon [img]="Search" class="w-8 h-8 text-[#A...
+          ╵                            ~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:107:19:
+      107 │ ...          <lucide-icon [img]="ChevronRight" class="w-5 h-5"></...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/reports/reports.component.ts:107:32:
+      107 │ ...        <lucide-icon [img]="ChevronRight" class="w-5 h-5"></lu...
+          ╵                         ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Opening tag "span" not terminated. [plugin angular-compiler]
+
+    src/app/pages/user-creation/user-creation.component.ts:117:18:
+      117 │ ...          <span class="text-[9px] font-extrabold px-2.5 py-1 r...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG5002: Unexpected closing tag "span". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/pages/user-creation/user-creation.component.ts:121:18:
+      121 │                   </span>
+          ╵                   ~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:18:10:
+      18 │           <lucide-icon [img]="CheckCircle2" class="w-4 h-4"></luci...
+         ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:18:23:
+      18 │           <lucide-icon [img]="CheckCircle2" class="w-4 h-4"></luci...
+         ╵                        ~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:54:51:
+      54 │ ...name="username" [(ngModel)]="formData.username" class="glass-in...
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:72:40:
+      72 │ ...ct name="active" [(ngModel)]="formData.active" class="glass-inp...
+         ╵                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngValue' since it isn't a known property of 'option'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:73:28:
+      73 │                     <option [ngValue]="false">Inactive</option>
+         ╵                             ~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngValue' since it isn't a known property of 'option'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:74:28:
+      74 │                     <option [ngValue]="true">Active</option>
+         ╵                             ~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:85:52:
+      85 │ ...ame="firstName" [(ngModel)]="formData.firstName" class="glass-i...
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:91:49:
+      91 │ ...t" name="mobile" [(ngModel)]="formData.mobile" class="glass-inp...
+         ╵                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:97:51:
+      97 │ ...name="lastName" [(ngModel)]="formData.lastName" class="glass-in...
+         ╵                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:104:40:
+      104 │ ...ct name="gender" [(ngModel)]="formData.gender" class="glass-in...
+          ╵                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'select'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:119:38:
+      119 │ ...elect name="role" [(ngModel)]="formData.role" class="glass-inp...
+          ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:132:49:
+      132 │ ...il" name="email" [(ngModel)]="formData.email" class="glass-inp...
+          ╵                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:139:48:
+      139 │ ..."text" name="dob" [(ngModel)]="formData.dob" class="glass-inpu...
+          ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8001: 'lucide-icon' is not a known element:
+1. If 'lucide-icon' is an Angular component, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:140:18:
+      140 │ ...          <lucide-icon [img]="Calendar" class="absolute right-...
+          ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+✘ [ERROR] NG8002: Can't bind to 'img' since it isn't a known property of 'lucide-icon'.
+1. If 'lucide-icon' is an Angular component and it has 'img' input, then verify that it is part of this module.
+2. If 'lucide-icon' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@NgModule.schemas' of this component to suppress this message.
+3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@NgModule.schemas' of this component. [plugin angular-compiler]
+
+    src/app/pages/user-profile/user-profile.component.ts:140:31:
+      140 │ ...          <lucide-icon [img]="Calendar" class="absolute right-...
+          ╵                           ~~~~~~~~~~~~~~~~
+
+

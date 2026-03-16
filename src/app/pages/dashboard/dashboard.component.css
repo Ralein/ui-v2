@@ -98,22 +98,6 @@
   }
 }
 
-/* Color utilities for stats */
-.bg-primary-light { background-color: rgba(67, 24, 255, 0.1); }
-.text-primary { color: var(--color-primary); }
-
-.bg-warning-light { background-color: rgba(255, 143, 12, 0.1); }
-.text-warning { color: var(--color-warning); }
-
-.bg-accent-light { background-color: rgba(5, 205, 153, 0.1); }
-.text-accent { color: var(--color-accent); }
-
-.bg-gray-light { background-color: rgba(163, 174, 208, 0.1); }
-.text-gray { color: var(--text-secondary); }
-
-.bg-success-light { background-color: rgba(5, 205, 153, 0.1); }
-.text-success { color: var(--color-success); }
-
 
 /* Charts Rows */
 .charts-row {

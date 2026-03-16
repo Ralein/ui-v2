@@ -20,11 +20,11 @@
 
   <!-- Stats Grid -->
   <div class="stats-grid">
-    <app-stats-card title="Active Consents" count="527" iconType="chart" iconBgColor="bg-primary-light" iconColor="text-primary" [loading]="isLoading" animDelay="0ms"></app-stats-card>
-    <app-stats-card title="Revoked" count="98" iconType="alert" iconBgColor="bg-warning-light" iconColor="text-warning" [loading]="isLoading" animDelay="50ms"></app-stats-card>
-    <app-stats-card title="Expired" count="30469" iconType="time" iconBgColor="bg-accent-light" iconColor="text-accent" [loading]="isLoading" animDelay="100ms"></app-stats-card>
-    <app-stats-card title="Suspended" count="0" iconType="pause" iconBgColor="bg-gray-light" iconColor="text-gray" [loading]="isLoading" animDelay="150ms"></app-stats-card>
-    <app-stats-card title="Quotes" count="2642" iconType="description" iconBgColor="bg-success-light" iconColor="text-success" [loading]="isLoading" animDelay="200ms"></app-stats-card>
+    <app-stats-card title="Active Consents" count="527" iconName="verified_user" iconBgColor="primary" [loading]="isLoading"></app-stats-card>
+    <app-stats-card title="Revoked" count="98" iconName="block" iconBgColor="warning" [loading]="isLoading"></app-stats-card>
+    <app-stats-card title="Expired" count="30469" iconName="history" iconBgColor="danger" [loading]="isLoading"></app-stats-card>
+    <app-stats-card title="Suspended" count="0" iconName="pause_circle_outline" iconBgColor="info" [loading]="isLoading"></app-stats-card>
+    <app-stats-card title="Quotes" count="2642" iconName="request_quote" iconBgColor="success" [loading]="isLoading"></app-stats-card>
   </div>
 
   <!-- Row 1: Consent & TPP -->

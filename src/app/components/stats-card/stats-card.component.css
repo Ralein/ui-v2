@@ -59,3 +59,35 @@
   color: var(--text-muted);
   margin: 4px 0 0 0;
 }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: #f0f0f0;
+  background-image: linear-gradient(
+    90deg, 
+    #f0f0f0 0px, 
+    #f8f8f8 80px, 
+    #f0f0f0 160px
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}
+
+.stats-card.is-loading {
+  pointer-events: none;
+}
+
+.stats-card__label-skeleton {
+  height: 12px;
+  width: 60px;
+  margin-bottom: 8px;
+}
+
+.stats-card__value-skeleton {
+  height: 28px;
+  width: 100px;
+}

@@ -1,10 +1,20 @@
-<div class="stats-card" [style.--accent]="accentColor">
-  <div class="stats-card__icon-wrap" [ngStyle]="{ background: iconBgHex }">
-    <span class="material-icons-outlined stats-card__icon" [ngStyle]="{ color: iconColorHex }">{{ iconName }}</span>
-  </div>
-  <div class="stats-card__body">
-    <p class="stats-card__label">{{ title }}</p>
-    <div class="stats-card__value">{{ displayCount }}</div>
-    <p class="stats-card__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
-  </div>
+<div class="stats-card" [style.--accent]="accentColor" [class.is-loading]="loading">
+  <ng-container *ngIf="!loading; else loadingSkeleton">
+    <div class="stats-card__icon-wrap" [ngStyle]="{ background: iconBgHex }">
+      <span class="material-icons-outlined stats-card__icon" [ngStyle]="{ color: iconColorHex }">{{ iconName }}</span>
+    </div>
+    <div class="stats-card__body">
+      <p class="stats-card__label">{{ title }}</p>
+      <div class="stats-card__value">{{ displayCount }}</div>
+      <p class="stats-card__subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingSkeleton>
+    <div class="stats-card__icon-wrap skeleton"></div>
+    <div class="stats-card__body">
+      <div class="skeleton stats-card__label-skeleton"></div>
+      <div class="skeleton stats-card__value-skeleton"></div>
+    </div>
+  </ng-template>
 </div>
